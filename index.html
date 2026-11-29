@@ -194,6 +194,8 @@
     border-radius:8px;cursor:pointer;
   }
   .archive-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .archive-btn.delete-sala-btn{color:#C0392B;}
+  .archive-btn.delete-sala-btn:hover{border-color:#C0392B;color:#C0392B;background:#FCEBEA;}
   .archive-btn.future-toggle-all{margin:0;}
 
   .sala-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:start;}
@@ -345,6 +347,8 @@
     padding:9px 16px;font-size:13px;font-weight:700;border-radius:7px;cursor:pointer;border:none;
   }
   .modal-btn-cancel{background:var(--card-alt);color:var(--text);}
+  .modal-btn:disabled{opacity:0.45;cursor:not-allowed;}
+  .modal-btn-danger:disabled:hover{background:transparent;}
   .modal-btn-danger{background:transparent;color:#C0392B;border:1px solid #E0A8A0;}
   .modal-btn-danger:hover{background:#FCEBEA;}
   .modal-btn-confirm{background:var(--accent);color:#fff;}
@@ -397,7 +401,13 @@
     padding:12px 16px;background:var(--card-alt);border-bottom:1px solid var(--border);
     display:flex;justify-content:space-between;align-items:center;
   }
-  .sala-head h3{margin:0;font-size:14px;font-weight:700;color:var(--text);}
+  .sala-head h3{margin:0;font-size:14px;font-weight:700;color:var(--text);display:inline-flex;align-items:center;gap:2px;}
+  .rename-btn{
+    border:1px solid transparent;background:transparent;color:var(--text-secondary);cursor:pointer;
+    font-size:13px;line-height:1;padding:3px 6px;margin-left:6px;border-radius:6px;vertical-align:middle;
+  }
+  .employee-name .rename-btn{font-size:15px;}
+  .rename-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--card);}
   .sala-head .sala-count{font-size:12px;color:var(--text-secondary);}
   .team-move{display:inline-flex;gap:4px;margin-left:auto;margin-right:10px;}
   .team-move button{
@@ -734,7 +744,7 @@ const STORAGE_KEY = 'checklist:conceito-engenharia';
 // Muda a cada vez que a estrutura da página é atualizada. Na primeira vez que
 // uma versão nova abre, o app guarda uma cópia de segurança dos dados ANTES
 // de mexer em qualquer coisa.
-const APP_VERSION = '2026-11-29-b';
+const APP_VERSION = '2026-11-29-d';
 
 // dados originais levantados (sala -> funcionario -> [tarefas])
 const BASE_SEED = {};
@@ -1701,6 +1711,110 @@ function unarchiveSala(state, sala){
   delete state.archived[sala];
 }
 
+/* ---------- Renomear sala / equipe ----------
+ * Todas as marcações de uma atividade (feito, dias, progresso, datas, subitens,
+ * material, prioridade, futura, compra) ficam guardadas pela chave
+ * equipe|sala|texto. Ao renomear, as chaves são trocadas pela nova, então nada se perde.
+ */
+const TASK_KEYED_MAPS = ['done', 'schedule', 'hiddenTasks', 'purchaseStatus', 'materialDependency',
+  'priority', 'future', 'progress', 'dates', 'subitems', 'orphanDone', 'orphanSchedule'];
+/** fn({func, sala, text}) → nova {func, sala, text} ou null (não mexe). Se a chave nova já existir, a existente vence. */
+function remapTaskKeys(state, fn){
+  TASK_KEYED_MAPS.forEach(name => {
+    const src = state[name];
+    if (!src) return;
+    const out = {};
+    const moved = [];
+    Object.keys(src).forEach(k => {
+      const n = fn(parseKey(k));
+      if (n) moved.push([taskKey(n.func, n.sala, n.text), src[k]]);
+      else out[k] = src[k];
+    });
+    moved.forEach(([nk, v]) => { if (!(nk in out)) out[nk] = v; });
+    state[name] = out;
+  });
+}
+function moveSalaKey(obj, oldName, newName){
+  if (obj && Object.prototype.hasOwnProperty.call(obj, oldName)){
+    obj[newName] = obj[oldName];
+    delete obj[oldName];
+  }
+}
+function validateName(name, what){
+  if (!name) return 'Digite o novo nome ' + what + '.';
+  if (name.includes('|')) return 'O nome não pode ter o caractere "|".';
+  return null;
+}
+/** Renomeia uma sala levando junto atividades, progresso, projetos, ordem das equipes e arquivamento. Retorna erro ou null. */
+function renameSala(state, oldName, newName){
+  const name = String(newName || '').trim();
+  const err = validateName(name, 'da sala');
+  if (err) return err;
+  if (name === oldName) return null;
+  if (name === BASE_VIEW_ID || state.seed[name]) return 'Já existe uma sala com esse nome.';
+  ['customSeed', 'customSalas', 'archived', 'projectDocs', 'projectLinks', 'teamOrder'].forEach(m => moveSalaKey(state[m], oldName, name));
+  remapTaskKeys(state, p => p.sala === oldName ? { func: p.func, sala: name, text: p.text } : null);
+  state.seed = mergeSeed(BASE_SEED, state.customSeed, state.hiddenTasks, state.customSalas);
+  return null;
+}
+/**
+ * Renomeia uma equipe só numa sala (sala = nome) ou em todas (sala = null; aí o
+ * checklist base também é atualizado). Se o nome novo já existir, as atividades
+ * são juntadas (atividade com o mesmo texto fica uma só, a que já estava lá).
+ * Retorna { error } ou { ok, merged, count }.
+ */
+function renameTeam(state, oldName, newName, sala){
+  const name = String(newName || '').trim();
+  const err = validateName(name, 'da equipe');
+  if (err) return { error: err };
+  if (name === oldName) return { ok: true, merged: false, count: 0 };
+  if (oldName === 'Compras' || name === 'Compras') return { error: 'A equipe "Compras" é especial (quadro de compras) e não pode ser renomeada nem receber esse nome.' };
+  const salas = sala ? [sala] : Object.keys(state.customSeed || {});
+  let merged = false, count = 0;
+  salas.forEach(s => {
+    const bySala = state.customSeed[s];
+    if (!bySala || !bySala[oldName]) return;
+    const target = bySala[name] ? bySala[name].slice() : [];
+    if (bySala[name]) merged = true;
+    const texts = new Set(target.map(e => Array.isArray(e) ? e[0] : e));
+    bySala[oldName].forEach(e => {
+      const t = Array.isArray(e) ? e[0] : e;
+      if (!texts.has(t)){ texts.add(t); target.push(e); }
+    });
+    bySala[name] = target;
+    delete bySala[oldName];
+    count++;
+    if (state.teamOrder && state.teamOrder[s]){
+      state.teamOrder[s] = Array.from(new Set(state.teamOrder[s].map(t => t === oldName ? name : t)));
+    }
+  });
+  remapTaskKeys(state, p => (p.func === oldName && (!sala || p.sala === sala)) ? { func: name, sala: p.sala, text: p.text } : null);
+  if (!sala && Array.isArray(state.baseTemplate)){
+    const seen = new Set();
+    state.baseTemplate = state.baseTemplate.map(it => it.func === oldName ? Object.assign({}, it, { func: name }) : it)
+      .filter(it => { const k = it.func + '|' + it.text; if (seen.has(k)) return false; seen.add(k); return true; });
+  }
+  state.seed = mergeSeed(BASE_SEED, state.customSeed, state.hiddenTasks, state.customSalas);
+  return { ok: true, merged, count };
+}
+/** Apaga a sala por completo: atividades e todas as marcações delas, projetos, ordem das equipes. */
+function deleteSala(state, sala){
+  if (!state.seed[sala]) return false;
+  ['customSeed', 'customSalas', 'archived', 'projectDocs', 'projectLinks', 'teamOrder'].forEach(m => {
+    if (state[m]) delete state[m][sala];
+  });
+  TASK_KEYED_MAPS.forEach(name => {
+    const src = state[name];
+    if (!src) return;
+    Object.keys(src).forEach(k => { if (parseKey(k).sala === sala) delete src[k]; });
+  });
+  state.seed = mergeSeed(BASE_SEED, state.customSeed, state.hiddenTasks, state.customSalas);
+  return true;
+}
+function salasWithTeam(state, team){
+  return Object.keys(state.seed).filter(s => ((state.seed[s] || {})[team] || []).length > 0);
+}
+
 /** Lê/marca se uma tarefa depende de material (destacada em amarelo na tela). */
 function dependsOnMaterial(state, key){
   return !!(state.materialDependency && state.materialDependency[key]);
@@ -2468,7 +2582,7 @@ function renderFutureBlock(blockId, items){
   return block;
 }
 
-function renderGroupCard(state, groupTitle, rawTasks, func, sala, org){
+function renderGroupCard(state, groupTitle, rawTasks, func, sala, org, onRename){
   const card = document.createElement('div');
   card.className = 'sala-card';
 
@@ -2480,10 +2594,15 @@ function renderGroupCard(state, groupTitle, rawTasks, func, sala, org){
 
   const head = document.createElement('div');
   head.className = 'sala-head';
-  head.innerHTML = `<h3>${groupTitle}</h3>` +
+  head.innerHTML = `<h3>${groupTitle}${onRename ? `<button type="button" class="rename-btn no-capture" title="Renomear" aria-label="Renomear">✎</button>` : ''}</h3>` +
     (org ? `<span class="team-move no-capture"><button type="button" class="team-left" title="Mover para antes" aria-label="Mover equipe para antes"${org.index === 0 ? ' disabled' : ''}>◀</button><button type="button" class="team-right" title="Mover para depois" aria-label="Mover equipe para depois"${org.index === org.total - 1 ? ' disabled' : ''}>▶</button></span>` : '') +
     `<span class="sala-count">${groupDone}/${currentTasks.length}</span>`;
   card.appendChild(head);
+  if (onRename){
+    const rb = head.querySelector('.rename-btn');
+    rb.onclick = ev => { ev.stopPropagation(); onRename(); };
+    rb.addEventListener('mousedown', ev => ev.stopPropagation());
+  }
   if (org){
     head.querySelector('.team-left').onclick = () => org.onMove(org.index, org.index - 1);
     head.querySelector('.team-right').onclick = () => org.onMove(org.index, org.index + 1);
@@ -2816,6 +2935,14 @@ function renderSalaDetail(state, sala, isArchivedView){
   const nameEl = document.createElement('div');
   nameEl.className = 'employee-name';
   nameEl.textContent = sala;
+  const renameSalaBtn = document.createElement('button');
+  renameSalaBtn.type = 'button';
+  renameSalaBtn.className = 'rename-btn no-capture';
+  renameSalaBtn.title = 'Renomear sala';
+  renameSalaBtn.setAttribute('aria-label', 'Renomear sala');
+  renameSalaBtn.textContent = '✎';
+  renameSalaBtn.onclick = () => showRenameSalaModal(sala);
+  nameEl.appendChild(renameSalaBtn);
   contentEl.appendChild(nameEl);
 
   const progressEl = document.createElement('div');
@@ -2874,6 +3001,12 @@ function renderSalaDetail(state, sala, isArchivedView){
   };
   actionsLeft.appendChild(archiveBtn);
 
+  const deleteSalaBtn = document.createElement('button');
+  deleteSalaBtn.className = 'archive-btn delete-sala-btn no-capture';
+  deleteSalaBtn.textContent = '🗑 Apagar sala';
+  deleteSalaBtn.onclick = () => showDeleteSalaModal(sala);
+  actionsRight.appendChild(deleteSalaBtn);
+
   const employeesInSala = orderedTeams(state, sala,
     employeesFromSeed(state.seed).filter(emp => (state.seed[sala][emp] || []).length > 0));
   const organizing = organizeSala === sala && employeesInSala.length > 1;
@@ -2925,7 +3058,8 @@ function renderSalaDetail(state, sala, isArchivedView){
       index, total: employeesInSala.length, onMove: moveTeam,
       setDrag: i => { dragFrom = i; }, getDrag: () => dragFrom
     } : null;
-    const card = renderGroupCard(state, emp, tasks, emp, sala, org);
+    const card = renderGroupCard(state, emp, tasks, emp, sala, org,
+      emp === 'Compras' ? null : () => showRenameTeamModal(emp, sala));
     board.appendChild(card);
   });
 
@@ -2961,6 +3095,16 @@ function renderEmployeeDetail(state, employee){
   const nameEl = document.createElement('div');
   nameEl.className = 'employee-name';
   nameEl.textContent = employee;
+  if (employee !== 'Compras'){
+    const renameTeamBtn = document.createElement('button');
+    renameTeamBtn.type = 'button';
+    renameTeamBtn.className = 'rename-btn no-capture';
+    renameTeamBtn.title = 'Renomear equipe (em todas as salas)';
+    renameTeamBtn.setAttribute('aria-label', 'Renomear equipe');
+    renameTeamBtn.textContent = '✎';
+    renameTeamBtn.onclick = () => showRenameTeamModal(employee, null);
+    nameEl.appendChild(renameTeamBtn);
+  }
   contentEl.appendChild(nameEl);
 
   const progressEl = document.createElement('div');
@@ -2980,7 +3124,7 @@ function renderEmployeeDetail(state, employee){
     const tasks = (state.seed[sala] && state.seed[sala][employee]) || [];
     if (tasks.length === 0) return;
     anyRoom = true;
-    const card = renderGroupCard(state, sala, tasks, employee, sala);
+    const card = renderGroupCard(state, sala, tasks, employee, sala, null, () => showRenameSalaModal(sala));
     board.appendChild(card);
   });
 
@@ -3770,6 +3914,180 @@ function showNewSalaModal(){
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') document.getElementById('new-sala-confirm').click();
   });
+}
+
+function escAttr(s){ return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+function showRenameSalaModal(sala){
+  openModal(`
+    <h3>Renomear sala</h3>
+    <div class="modal-field">
+      <label for="rename-sala-input">Nome da sala</label>
+      <input type="text" id="rename-sala-input" value="${escAttr(sala)}" />
+      <div class="modal-hint">Atividades, progresso, datas, projetos e a ordem das equipes vão junto.</div>
+    </div>
+    <div class="modal-error" id="rename-sala-error"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" id="rename-sala-cancel">Cancelar</button>
+      <button class="modal-btn modal-btn-confirm" id="rename-sala-confirm">Salvar nome</button>
+    </div>
+  `);
+  const input = document.getElementById('rename-sala-input');
+  input.focus(); input.select();
+  document.getElementById('rename-sala-cancel').onclick = closeModal;
+  const confirmBtn = document.getElementById('rename-sala-confirm');
+  confirmBtn.onclick = async () => {
+    const errEl = document.getElementById('rename-sala-error');
+    const newName = input.value.trim();
+    if (newName === sala){ closeModal(); return; }
+    const snapshot = JSON.stringify(buildPayload(appState));
+    const err = renameSala(appState, sala, newName);
+    if (err){ errEl.textContent = err; errEl.classList.add('show'); return; }
+    confirmBtn.textContent = 'Salvando...'; confirmBtn.disabled = true;
+    const ok = await saveState(appState);
+    if (!ok){
+      restoreFromSnapshot(appState, snapshot);
+      confirmBtn.textContent = 'Salvar nome'; confirmBtn.disabled = false;
+      errEl.textContent = 'Não foi possível salvar agora. Tente novamente em instantes.'; errEl.classList.add('show');
+      return;
+    }
+    if (activeSala === sala) activeSala = newName;
+    if (organizeSala === sala) organizeSala = newName;
+    closeModal();
+    render();
+  };
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') confirmBtn.click(); });
+}
+
+function showDeleteSalaModal(sala){
+  const teams = (appState.seed[sala] && Object.keys(appState.seed[sala])) || [];
+  const nTasks = teams.reduce((n, t) => n + (appState.seed[sala][t] || []).length, 0);
+  const nDocs = getProjectDocs(appState, sala).length;
+  const needType = nTasks > 0;
+  openModal(`
+    <h3>Apagar sala</h3>
+    <p style="margin:4px 0 10px;font-size:13.5px;line-height:1.5;color:var(--text);">
+      ${nTasks
+        ? `A sala <b>${escAttr(sala)}</b> tem <b>${nTasks} atividade${nTasks > 1 ? 's' : ''}</b>${nDocs ? ` e <b>${nDocs} projeto${nDocs > 1 ? 's' : ''}</b>` : ''} em ${teams.length} equipe${teams.length > 1 ? 's' : ''}. Tudo isso será apagado, inclusive progresso, datas e subitens.`
+        : `A sala <b>${escAttr(sala)}</b> está vazia${nDocs ? ` (só tem ${nDocs} projeto${nDocs > 1 ? 's' : ''} cadastrado${nDocs > 1 ? 's' : ''})` : ''}.`}
+    </p>
+    ${needType ? `
+    <div class="modal-field">
+      <label for="delete-sala-input">Para confirmar, digite o nome da sala</label>
+      <input type="text" id="delete-sala-input" placeholder="${escAttr(sala)}" autocomplete="off" />
+    </div>` : ''}
+    <div class="modal-hint">Antes de apagar, é feita uma cópia de segurança. Se precisar, dá para voltar pelo "Restaurar backup".</div>
+    <div class="modal-error" id="delete-sala-error"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" id="delete-sala-cancel">Cancelar</button>
+      <button class="modal-btn modal-btn-danger" id="delete-sala-confirm"${needType ? ' disabled' : ''}>Apagar sala</button>
+    </div>
+  `);
+  const confirmBtn = document.getElementById('delete-sala-confirm');
+  const input = document.getElementById('delete-sala-input');
+  if (input){
+    input.focus();
+    input.addEventListener('input', () => { confirmBtn.disabled = input.value.trim() !== sala; });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' && !confirmBtn.disabled) confirmBtn.click(); });
+  }
+  document.getElementById('delete-sala-cancel').onclick = closeModal;
+  confirmBtn.onclick = async () => {
+    const errEl = document.getElementById('delete-sala-error');
+    confirmBtn.textContent = 'Apagando...'; confirmBtn.disabled = true;
+    await fbBackupOnce('antes_de_apagar_sala_' + Date.now());
+    const snapshot = JSON.stringify(buildPayload(appState));
+    deleteSala(appState, sala);
+    const ok = await saveState(appState);
+    if (!ok){
+      restoreFromSnapshot(appState, snapshot);
+      confirmBtn.textContent = 'Apagar sala'; confirmBtn.disabled = false;
+      errEl.textContent = 'Não foi possível salvar agora. Tente novamente em instantes.'; errEl.classList.add('show');
+      return;
+    }
+    if (activeSala === sala) activeSala = null;
+    if (organizeSala === sala) organizeSala = null;
+    closeModal();
+    render();
+  };
+}
+
+/** sala = nome → renomear a partir da sala (com opção de aplicar em todas); null → em todas as salas (tela do prestador). */
+function showRenameTeamModal(team, sala){
+  const salasAll = salasWithTeam(appState, team);
+  const others = sala ? salasAll.filter(s => s !== sala).length : 0;
+  let scopeAll = !sala;
+  openModal(`
+    <h3>Renomear equipe</h3>
+    <div class="modal-field">
+      <label for="rename-team-input">Nome da equipe</label>
+      <input type="text" id="rename-team-input" value="${escAttr(team)}" />
+    </div>
+    ${sala && others ? `
+    <div class="modal-field">
+      <label>Onde aplicar?</label>
+      <div class="mode-toggle">
+        <button type="button" class="mode-btn active" id="scope-sala">Só nesta sala</button>
+        <button type="button" class="mode-btn" id="scope-all">Em todas as salas (${others + 1})</button>
+      </div>
+    </div>` : ''}
+    <div class="modal-hint" id="rename-team-hint"></div>
+    <div class="modal-error" id="rename-team-error"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" id="rename-team-cancel">Cancelar</button>
+      <button class="modal-btn modal-btn-confirm" id="rename-team-confirm">Salvar nome</button>
+    </div>
+  `);
+  const input = document.getElementById('rename-team-input');
+  const hintEl = document.getElementById('rename-team-hint');
+  input.focus(); input.select();
+  const updateHint = () => {
+    const name = input.value.trim();
+    const scope = scopeAll ? salasAll : [sala];
+    const clash = name && name !== team && scope.some(s => ((appState.seed[s] || {})[name] || []).length > 0);
+    const parts = [scopeAll
+      ? `Vale para ${salasAll.length === 1 ? 'a única sala onde a equipe aparece' : 'as ' + salasAll.length + ' salas onde a equipe aparece'} e também para o checklist base.`
+      : 'Vale só para esta sala.'];
+    if (clash) parts.push(`⚠ Já existe a equipe "${name}" ${scopeAll ? 'em alguma dessas salas' : 'nesta sala'}: as atividades serão juntadas numa equipe só.`);
+    hintEl.textContent = parts.join(' ');
+  };
+  updateHint();
+  input.addEventListener('input', updateHint);
+  const bSala = document.getElementById('scope-sala');
+  const bAll = document.getElementById('scope-all');
+  if (bSala && bAll){
+    bSala.onclick = () => { scopeAll = false; bSala.classList.add('active'); bAll.classList.remove('active'); updateHint(); };
+    bAll.onclick = () => { scopeAll = true; bAll.classList.add('active'); bSala.classList.remove('active'); updateHint(); };
+  }
+  document.getElementById('rename-team-cancel').onclick = closeModal;
+  const confirmBtn = document.getElementById('rename-team-confirm');
+  confirmBtn.onclick = async () => {
+    const errEl = document.getElementById('rename-team-error');
+    const newName = input.value.trim();
+    if (newName === team){ closeModal(); return; }
+    const snapshot = JSON.stringify(buildPayload(appState));
+    const res = renameTeam(appState, team, newName, scopeAll ? null : sala);
+    if (res.error){ errEl.textContent = res.error; errEl.classList.add('show'); return; }
+    confirmBtn.textContent = 'Salvando...'; confirmBtn.disabled = true;
+    const ok = await saveState(appState);
+    if (!ok){
+      restoreFromSnapshot(appState, snapshot);
+      confirmBtn.textContent = 'Salvar nome'; confirmBtn.disabled = false;
+      errEl.textContent = 'Não foi possível salvar agora. Tente novamente em instantes.'; errEl.classList.add('show');
+      return;
+    }
+    if (activeEmployee === team && (scopeAll || salasWithTeam(appState, team).length === 0)) activeEmployee = newName;
+    closeModal();
+    render();
+  };
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') confirmBtn.click(); });
+}
+
+/** Desfaz uma renomeação que não conseguiu ser salva (volta tudo ao estado anterior). */
+function restoreFromSnapshot(state, snapshot){
+  const p = JSON.parse(snapshot);
+  ['customSeed', 'customSalas', 'archived', 'projectDocs', 'projectLinks', 'teamOrder', 'baseTemplate'].concat(TASK_KEYED_MAPS)
+    .forEach(k => { state[k] = p[k] !== undefined ? p[k] : (k === 'baseTemplate' ? [] : {}); });
+  state.seed = mergeSeed(BASE_SEED, state.customSeed, state.hiddenTasks, state.customSalas);
 }
 
 function showAddTaskModal(sala){
