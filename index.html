@@ -419,6 +419,26 @@
   .sala-board.organizing .sala-card{outline:2px dashed var(--accent);outline-offset:2px;}
   .sala-board.organizing .sala-head{cursor:grab;}
   .sala-card.dragging{opacity:0.45;}
+  /* durante a geração da imagem */
+  body.exporting:not(.exp-empty) .sala-card.no-pending{display:none !important;}
+  body.exporting .exp-skip{display:none !important;}
+  body.exporting .sala-board{align-items:flex-start;}
+  body.exporting #diag-info{display:none !important;}
+  body.exporting .day-pill:not(.active){display:none !important;}
+  body.exporting .day-pills:not(:has(.day-pill.active)){display:none !important;}
+  body.exporting:not(.exp-days) .day-pills{display:none !important;}
+  body.exporting:not(.exp-progress) .task-progress{display:none !important;}
+  body.exporting:not(.exp-subs) .subitem-list,
+  body.exporting:not(.exp-subs) .subitem-count{display:none !important;}
+  body.exporting:not(.exp-dates) .date-badge{display:none !important;}
+  body.exporting:not(.exp-cal) .calendar-section{display:none !important;}
+  body.exporting:not(.exp-head) .header-progress,
+  body.exporting:not(.exp-head) .employee-progress{display:none !important;}
+  body.exporting:not(.exp-footer) #footer{display:none !important;}
+  .img-opts-group{margin-bottom:14px;}
+  .img-opts-group > label{display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;}
+  .img-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+  .copy-check.disabled{opacity:0.45;cursor:default;}
   .sala-card.drag-over{outline:3px solid var(--accent) !important;}
   .organize-hint{
     font-size:12.5px;color:var(--text-secondary);margin:0 0 10px;padding:8px 12px;background:var(--card-alt);
@@ -744,7 +764,7 @@ const STORAGE_KEY = 'checklist:conceito-engenharia';
 // Muda a cada vez que a estrutura da página é atualizada. Na primeira vez que
 // uma versão nova abre, o app guarda uma cópia de segurança dos dados ANTES
 // de mexer em qualquer coisa.
-const APP_VERSION = '2026-11-29-d';
+const APP_VERSION = '2026-11-30-a';
 
 // dados originais levantados (sala -> funcionario -> [tarefas])
 const BASE_SEED = {};
@@ -2592,6 +2612,11 @@ function renderGroupCard(state, groupTitle, rawTasks, func, sala, org, onRename)
   const groupDone = currentTasks.filter(t => state.done[taskKey(func, sala, t.text)]).length;
   const activeTasks = currentTasks.filter(t => !state.done[taskKey(func, sala, t.text)]);
 
+  // sem atividade atual pendente (vazia, só futuras ou tudo concluído): não sai na imagem
+  if (activeTasks.length === 0) card.classList.add('no-pending');
+  card.dataset.func = func;
+  card.dataset.sala = sala;
+
   const head = document.createElement('div');
   head.className = 'sala-head';
   head.innerHTML = `<h3>${groupTitle}${onRename ? `<button type="button" class="rename-btn no-capture" title="Renomear" aria-label="Renomear">✎</button>` : ''}</h3>` +
@@ -2686,6 +2711,7 @@ function renderWeekCalendar(state, title, filterFn, contextLabelFn){
     distinctEmployees.forEach(emp => {
       const item = document.createElement('div');
       item.className = 'legend-item';
+      item.dataset.func = emp;
       item.innerHTML = `<span class="legend-swatch" style="background:${colorForEmployee(emp)}"></span>${emp}`;
       legend.appendChild(item);
     });
@@ -2716,6 +2742,8 @@ function renderWeekCalendar(state, title, filterFn, contextLabelFn){
         const color = t.late ? '#DC2626' : (t.needsMaterial ? '#F59E0B' : colorForEmployee(t.func));
         const chip = document.createElement('div');
         chip.className = 'calendar-chip' + (t.done ? ' done' : '') + (t.needsMaterial ? ' needs-material' : '') + (t.late ? ' late' : '') + (t.priority ? ' priority' : '');
+        chip.dataset.func = t.func;
+        chip.dataset.sala = t.sala;
         chip.style.borderLeft = `4px solid ${color}`;
         chip.style.background = hexToRgba(color, (t.late || t.needsMaterial) ? 0.14 : 0.1);
         const ctx = contextLabelFn ? contextLabelFn(t) : '';
@@ -3752,17 +3780,165 @@ function render(){
   renderFutureToggleAll();
 }
 
-document.getElementById('download-img-btn').addEventListener('click', async () => {
-  const btn = document.getElementById('download-img-btn');
-  const originalText = btn.textContent;
-  btn.textContent = 'Gerando...';
-  btn.disabled = true;
+/**
+ * Resolução da imagem: até 3× (texto bem nítido, mesmo com zoom no celular),
+ * sem passar do limite de tamanho de imagem do navegador — o iPhone/iPad não
+ * gera imagens acima de ~16 milhões de pixels; no computador o limite é bem maior.
+ */
+function exportScale(el){
+  const r = el.getBoundingClientRect();
+  const w = Math.max(1, r.width), h = Math.max(1, el.scrollHeight, r.height);
+  const ua = navigator.userAgent || '';
+  const isIOS = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isMobile = isIOS || /Android|Mobi/i.test(ua);
+  const maxPixels = isMobile ? 16e6 : 60e6;
+  const maxSide = isMobile ? 8000 : 16000;
+  const s = Math.min(3, Math.sqrt(maxPixels / (w * h)), maxSide / w, maxSide / h);
+  return Math.max(1, Math.round(s * 100) / 100);
+}
+
+/* ---------- "Baixar imagem": escolher o que aparece ---------- */
+const IMG_OPTS_KEY = 'checklist-image-opts';
+const IMG_OPTS = [
+  // [chave, rótulo, padrão, seletor que precisa existir na tela para a opção fazer sentido]
+  ['days', 'Dias marcados (Seg, Ter...)', false, '.day-pill.active'],
+  ['progress', 'Barra de progresso (%)', true, '.task-progress'],
+  ['subs', 'Subitens', true, '.subitem-list'],
+  ['dates', 'Prazos (datas)', true, '.date-badge'],
+  ['cal', 'Calendário semanal', false, '.calendar-section'],
+  ['head', 'Progresso geral (barras do topo)', true, '.employee-progress, .header-progress'],
+  ['empty', 'Cards sem atividade pendente', false, '.sala-card.no-pending'],
+  ['footer', 'Data da última atualização', true, '#footer']
+];
+const IMG_PRESETS = {
+  lista: { days: false, progress: false, subs: false, dates: false, cal: false, head: false, empty: false, footer: false },
+  padrao: { days: false, progress: true, subs: true, dates: true, cal: false, head: true, empty: false, footer: true },
+  completa: { days: true, progress: true, subs: true, dates: true, cal: true, head: true, empty: false, footer: true }
+};
+function getImageOpts(){
+  const def = {};
+  IMG_OPTS.forEach(([k, , d]) => { def[k] = d; });
+  try{ return Object.assign(def, JSON.parse(localStorage.getItem(IMG_OPTS_KEY) || '{}')); }catch(e){ return def; }
+}
+function setImageOpts(o){ try{ localStorage.setItem(IMG_OPTS_KEY, JSON.stringify(o)); }catch(e){} }
+
+function showImageOptionsModal(){
+  const opts = getImageOpts();
+  const content = document.getElementById('content');
+  const cards = [...content.querySelectorAll('.sala-board .sala-card')];
+  const cardTitle = c => { const h = c.querySelector('.sala-head h3'); return h ? h.firstChild ? h.firstChild.textContent.trim() : h.textContent.trim() : ''; };
+  const cardsLabel = activeSection === 'prestadores' || activeSection === 'compras' ? 'Salas' : 'Equipes';
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const has = sel => !!document.querySelector(sel);
+  openModal(`
+    <h3>Baixar imagem</h3>
+    <div class="img-opts-group">
+      <label>Modelos rápidos</label>
+      <div class="img-presets">
+        <button type="button" class="mode-btn" data-preset="lista">Só a lista de atividades</button>
+        <button type="button" class="mode-btn" data-preset="padrao">Padrão</button>
+        <button type="button" class="mode-btn" data-preset="completa">Completa</button>
+      </div>
+    </div>
+    <div class="img-opts-group">
+      <label>O que aparece na imagem</label>
+      <div class="copy-checks" id="img-opts">${IMG_OPTS.map(([k, l, , sel]) => {
+        const ok = has(sel);
+        return `<label class="copy-check${ok ? '' : ' disabled'}" title="${ok ? '' : 'Não há isso nesta tela'}"><input type="checkbox" data-opt="${k}" ${opts[k] ? 'checked' : ''}${ok ? '' : ' disabled'} /> ${l}</label>`;
+      }).join('')}</div>
+    </div>
+    ${cards.length > 1 ? `
+    <div class="img-opts-group">
+      <label>${cardsLabel}</label>
+      <div class="copy-checks" id="img-cards">${cards.map((c, i) => `<label class="copy-check" data-card-label="${i}"${c.classList.contains('no-pending') ? ' data-no-pending="1"' : ''}><input type="checkbox" data-card="${i}" checked /> ${esc(cardTitle(c))}</label>`).join('')}</div>
+    </div>` : ''}
+    <div class="modal-hint">A escolha fica lembrada para as próximas imagens.</div>
+    <div class="modal-error" id="img-error"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" id="img-cancel">Cancelar</button>
+      <button class="modal-btn modal-btn-confirm" id="img-confirm">Gerar imagem</button>
+    </div>
+  `);
+  const optInputs = [...document.querySelectorAll('#img-opts input')];
+  const syncCards = () => {
+    const showEmpty = (optInputs.find(i => i.dataset.opt === 'empty') || {}).checked;
+    document.querySelectorAll('#img-cards [data-no-pending]').forEach(l => { l.style.display = showEmpty ? '' : 'none'; });
+  };
+  const markPreset = () => {
+    const cur = {};
+    optInputs.forEach(i => { cur[i.dataset.opt] = i.checked; });
+    document.querySelectorAll('[data-preset]').forEach(b => {
+      const p = IMG_PRESETS[b.dataset.preset];
+      b.classList.toggle('active', optInputs.every(i => i.disabled || cur[i.dataset.opt] === p[i.dataset.opt]));
+    });
+  };
+  optInputs.forEach(i => i.addEventListener('change', () => { syncCards(); markPreset(); }));
+  document.querySelectorAll('[data-preset]').forEach(b => {
+    b.onclick = () => {
+      const p = IMG_PRESETS[b.dataset.preset];
+      optInputs.forEach(i => { i.checked = !!p[i.dataset.opt]; });
+      syncCards(); markPreset();
+    };
+  });
+  syncCards(); markPreset();
+  document.getElementById('img-cancel').onclick = closeModal;
+  document.getElementById('img-confirm').onclick = async () => {
+    // guarda também as opções que não existem nesta tela (mantém a escolha anterior delas)
+    const chosen = Object.assign({}, opts);
+    optInputs.forEach(i => { if (!i.disabled) chosen[i.dataset.opt] = i.checked; });
+    setImageOpts(chosen);
+    const skip = [...document.querySelectorAll('#img-cards input')].filter(i => !i.checked).map(i => cards[Number(i.dataset.card)]);
+    const btn = document.getElementById('img-confirm');
+    btn.textContent = 'Gerando...'; btn.disabled = true;
+    const ok = await generateImage(chosen, skip);
+    if (ok) closeModal();
+    else {
+      btn.textContent = 'Gerar imagem'; btn.disabled = false;
+      const err = document.getElementById('img-error');
+      err.textContent = 'Não foi possível gerar a imagem agora. Tente novamente em instantes.'; err.classList.add('show');
+    }
+  };
+}
+
+const IMG_BODY_CLASSES = { days: 'exp-days', progress: 'exp-progress', subs: 'exp-subs', dates: 'exp-dates', cal: 'exp-cal', head: 'exp-head', empty: 'exp-empty', footer: 'exp-footer' };
+
+async function generateImage(opts, skipCards){
+  const overlay = document.getElementById('modal-overlay');
+  const bodyClasses = ['exporting'].concat(Object.keys(IMG_BODY_CLASSES).filter(k => opts[k]).map(k => IMG_BODY_CLASSES[k]));
+  // cards desmarcados saem da imagem — e as atividades deles saem também do calendário semanal
+  const hidden = [];
+  const hide = el => { el.classList.add('exp-skip'); hidden.push(el); };
+  const temps = [];
+  (skipCards || []).forEach(c => {
+    hide(c);
+    document.querySelectorAll('.calendar-chip').forEach(ch => {
+      if (ch.dataset.func === c.dataset.func && ch.dataset.sala === c.dataset.sala) hide(ch);
+    });
+  });
+  if (hidden.length){
+    document.querySelectorAll('.calendar-section').forEach(sec => {
+      sec.querySelectorAll('.legend-item[data-func]').forEach(li => {
+        const still = [...sec.querySelectorAll('.calendar-chip:not(.exp-skip)')].some(ch => ch.dataset.func === li.dataset.func);
+        if (!still) hide(li);
+      });
+      sec.querySelectorAll('.calendar-day-body').forEach(b => {
+        if (b.querySelector('.calendar-chip') && !b.querySelector('.calendar-chip:not(.exp-skip)')){
+          const e = document.createElement('div'); e.className = 'calendar-day-empty'; e.textContent = '—';
+          b.appendChild(e); temps.push(e);
+        }
+      });
+    });
+  }
+  overlay.style.visibility = 'hidden';
   try{
     const target = document.querySelector('.wrap');
     const isDark = document.body.classList.contains('theme-dark');
+    // as opções são aplicadas na página por um instante, para o tamanho da imagem já sair certo
+    document.body.classList.add(...bodyClasses);
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     const canvas = await html2canvas(target, {
       backgroundColor: isDark ? '#0E1428' : '#F4F6FB',
-      scale: 2,
+      scale: exportScale(target),
       ignoreElements: (el) => el.classList && el.classList.contains('no-capture'),
       onclone: (doc) => {
         // o painel de projetos não sai na imagem — e a coluna dele também não fica em branco
@@ -3813,14 +3989,19 @@ document.getElementById('download-img-btn').addEventListener('click', async () =
       link.click();
       URL.revokeObjectURL(link.href);
     }
+    return true;
   }catch(e){
     console.error('Falha ao gerar imagem', e);
-    alert('Não foi possível gerar a imagem agora. Tente novamente em instantes.');
+    return false;
   }finally{
-    btn.textContent = originalText;
-    btn.disabled = false;
+    document.body.classList.remove(...bodyClasses);
+    hidden.forEach(el => el.classList.remove('exp-skip'));
+    temps.forEach(el => el.remove());
+    overlay.style.visibility = '';
   }
-});
+}
+
+document.getElementById('download-img-btn').addEventListener('click', () => showImageOptionsModal());
 
 function closeModal(){
   document.getElementById('modal-overlay').classList.remove('show');
