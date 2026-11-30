@@ -422,6 +422,14 @@
   /* durante a geração da imagem */
   body.exporting:not(.exp-empty) .sala-card.no-pending{display:none !important;}
   body.exporting .exp-skip{display:none !important;}
+  /* durante a geração, a página fica igual à imagem (sem menu, botões e painel de projetos),
+     para o encaixe das colunas ser medido na largura certa */
+  body.exporting .no-capture,
+  body.exporting .projects-panel{display:none !important;}
+  body.exporting .sala-layout{display:block !important;}
+  .exp-masonry{display:flex;gap:14px;align-items:flex-start;}
+  .exp-masonry-col{display:flex;flex-direction:column;gap:14px;flex:none;min-width:0;}
+  .exp-masonry-col .sala-card{flex:none;max-width:none;width:100%;}
   body.exporting .sala-board{align-items:flex-start;}
   body.exporting #diag-info{display:none !important;}
   body.exporting .day-pill:not(.active){display:none !important;}
@@ -764,7 +772,7 @@ const STORAGE_KEY = 'checklist:conceito-engenharia';
 // Muda a cada vez que a estrutura da página é atualizada. Na primeira vez que
 // uma versão nova abre, o app guarda uma cópia de segurança dos dados ANTES
 // de mexer em qualquer coisa.
-const APP_VERSION = '2026-11-30-a';
+const APP_VERSION = '2026-11-30-b';
 
 // dados originais levantados (sala -> funcionario -> [tarefas])
 const BASE_SEED = {};
@@ -3902,7 +3910,52 @@ function showImageOptionsModal(){
 
 const IMG_BODY_CLASSES = { days: 'exp-days', progress: 'exp-progress', subs: 'exp-subs', dates: 'exp-dates', cal: 'exp-cal', head: 'exp-head', empty: 'exp-empty', footer: 'exp-footer' };
 
+/**
+ * Encaixe das equipes na imagem: em vez de linhas (que deixam buraco embaixo dos
+ * cards curtos), os cards vão para colunas — cada um na coluna mais curta no
+ * momento, mantendo a ordem das equipes. Devolve uma função que desfaz tudo.
+ */
+function packBoardsForExport(){
+  const undo = [];
+  document.querySelectorAll('#content .sala-board').forEach(board => {
+    const all = [...board.children];
+    const cards = all.filter(c => c.classList.contains('sala-card') && c.offsetParent !== null);
+    if (cards.length < 2) return;
+    const top0 = cards[0].offsetTop;
+    const perRow = cards.filter(c => Math.abs(c.offsetTop - top0) < 2).length;
+    if (perRow >= cards.length) return; // cabe tudo numa linha: nada a encaixar
+    const colW = cards[0].offsetWidth;
+    const gap = parseFloat(getComputedStyle(board).columnGap || getComputedStyle(board).gap) || 14;
+    const wrap = document.createElement('div');
+    wrap.className = 'exp-masonry';
+    wrap.style.gap = gap + 'px';
+    const cols = [];
+    for (let i = 0; i < perRow; i++){
+      const col = document.createElement('div');
+      col.className = 'exp-masonry-col';
+      col.style.width = colW + 'px';
+      col.style.gap = gap + 'px';
+      wrap.appendChild(col); cols.push(col);
+    }
+    board.after(wrap);
+    board.style.display = 'none';
+    cards.forEach(card => {
+      // coluna mais curta (empate: a mais à esquerda)
+      let best = cols[0];
+      cols.forEach(c => { if (c.offsetHeight < best.offsetHeight - 1) best = c; });
+      best.appendChild(card);
+    });
+    undo.push(() => {
+      all.forEach(c => board.appendChild(c));
+      board.style.display = '';
+      wrap.remove();
+    });
+  });
+  return () => undo.forEach(fn => fn());
+}
+
 async function generateImage(opts, skipCards){
+  let unpack = null;
   const overlay = document.getElementById('modal-overlay');
   const bodyClasses = ['exporting'].concat(Object.keys(IMG_BODY_CLASSES).filter(k => opts[k]).map(k => IMG_BODY_CLASSES[k]));
   // cards desmarcados saem da imagem — e as atividades deles saem também do calendário semanal
@@ -3936,6 +3989,8 @@ async function generateImage(opts, skipCards){
     // as opções são aplicadas na página por um instante, para o tamanho da imagem já sair certo
     document.body.classList.add(...bodyClasses);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    unpack = packBoardsForExport();
+    await new Promise(r => requestAnimationFrame(r));
     const canvas = await html2canvas(target, {
       backgroundColor: isDark ? '#0E1428' : '#F4F6FB',
       scale: exportScale(target),
@@ -3995,6 +4050,7 @@ async function generateImage(opts, skipCards){
     return false;
   }finally{
     document.body.classList.remove(...bodyClasses);
+    if (unpack) unpack();
     hidden.forEach(el => el.classList.remove('exp-skip'));
     temps.forEach(el => el.remove());
     overlay.style.visibility = '';
