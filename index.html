@@ -428,6 +428,7 @@
   body.exporting .projects-panel{display:none !important;}
   body.exporting .sala-layout{display:block !important;}
   .exp-masonry{display:flex;gap:14px;align-items:flex-start;}
+  .exp-week{color:inherit;font-weight:inherit;font-size:inherit;margin-left:0.3em;}
   .exp-masonry-col{display:flex;flex-direction:column;gap:14px;flex:none;min-width:0;}
   .exp-masonry-col .sala-card{flex:none;max-width:none;width:100%;}
   body.exporting .sala-board{align-items:flex-start;}
@@ -444,6 +445,106 @@
   body.exporting:not(.exp-head) .employee-progress{display:none !important;}
   body.exporting:not(.exp-footer) #footer{display:none !important;}
   .img-opts-group{margin-bottom:14px;}
+
+  /* ---------- Pedidos de material ---------- */
+  .nav-badge{display:inline-block;min-width:18px;padding:1px 6px;margin-left:6px;border-radius:9px;background:#C0392B;color:#fff;font-size:11px;font-weight:700;line-height:16px;text-align:center;vertical-align:middle;}
+  .nav-btn .nav-badge{margin-left:auto;}
+  .txt-late{color:#C0392B;}
+  .orders-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:4px 0 16px;}
+  .orders-summary{display:flex;gap:8px;flex-wrap:wrap;}
+  .sum-chip{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--text);font-family:inherit;}
+  .sum-chip b{font-size:15px;margin-right:3px;}
+  .sum-chip.st-atrasado b{color:#C0392B;} .sum-chip.st-aguardando b{color:#2563EB;} .sum-chip.st-entregue b{color:#15803D;}
+  .sum-chip:hover{border-color:var(--accent);}
+  .orders-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .orders-views{display:inline-flex;}
+  .orders-views .mode-btn{flex:0 0 auto;padding:7px 12px;}
+  .orders-controls .orders-select{max-width:260px;}
+  .orders-select{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit;min-width:0;}
+  .orders-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start;}
+  .orders-sala-card,.sala-orders{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;}
+  .orders-sala-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+  .orders-sala-head h3{margin:0;font-size:15px;color:var(--text);flex:1 1 auto;}
+  .orders-sala-count{font-size:12px;color:var(--text-secondary);}
+  .sala-orders{margin:18px 0;}
+  .sala-orders-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .sala-orders-head h3{margin:0;font-size:15px;color:var(--text);}
+  .sala-orders-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .sala-orders .order-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;}
+  .order-list{display:flex;flex-direction:column;gap:10px;}
+  .order-empty{font-size:13px;color:var(--text-secondary);padding:4px 2px;}
+  .order-card{border:1px solid var(--border);border-left:4px solid #2563EB;border-radius:10px;padding:10px 12px;background:var(--card);}
+  .order-card.st-atrasado{border-left-color:#C0392B;background:rgba(192,57,43,0.05);}
+  .order-card.st-entregue{border-left-color:#15803D;}
+  .order-card.st-entregue.late-delivered{border-left-color:#B7791F;}
+  .order-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--text-secondary);}
+  .order-top b{color:var(--text);font-weight:600;}
+  .order-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(37,99,235,0.12);color:#2563EB;white-space:nowrap;}
+  .st-atrasado .order-pill{background:rgba(192,57,43,0.13);color:#C0392B;}
+  .st-entregue .order-pill{background:rgba(21,128,61,0.13);color:#15803D;}
+  .st-entregue.late-delivered .order-pill{background:rgba(183,121,31,0.15);color:#B7791F;}
+  .order-sala{font-weight:700;color:var(--text);}
+  .order-items{list-style:none;margin:8px 0 0;padding:0;}
+  .order-items li{font-size:13.5px;color:var(--text);padding:2px 0;}
+  .order-items li label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;}
+  .order-items li input{margin-top:3px;accent-color:#15803D;}
+  .order-items li.done span{text-decoration:line-through;color:var(--text-secondary);}
+  .order-note{font-size:12.5px;color:var(--text-secondary);margin-top:6px;font-style:italic;}
+  .order-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .order-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:7px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .order-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .order-btn.ok{color:#15803D;} .order-btn.ok:hover{border-color:#15803D;}
+  .order-btn.warn{color:#C0392B;} .order-btn.warn:hover{border-color:#C0392B;}
+  .order-btn.danger{color:#C0392B;}
+  .delivered-toggle{border:none;background:transparent;color:var(--text-secondary);font-size:12.5px;font-weight:700;cursor:pointer;text-align:left;padding:4px 0;font-family:inherit;}
+  .order-deadline{margin-top:6px;font-size:13px;color:var(--text);}
+  .hol-note{color:#B7791F;font-size:12px;}
+  .orders-cal{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;}
+  .orders-cal-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .orders-cal-head h3{margin:0 6px;font-size:16px;color:var(--text);min-width:170px;text-align:center;}
+  .orders-cal-legend{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto;font-size:11.5px;color:var(--text-secondary);}
+  .orders-cal-legend .lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;}
+  .lg-pedido{background:#64748B;} .lg-aguardando{background:#2563EB;} .lg-atrasado{background:#C0392B;} .lg-entregue{background:#15803D;}
+  .orders-cal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,0.6fr));gap:4px;}
+  .orders-cal-dow{font-size:11.5px;font-weight:700;color:var(--text-secondary);text-align:center;padding:4px 0;}
+  .orders-cal-day{min-height:92px;border:1px solid var(--border);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:3px;background:var(--card);min-width:0;}
+  .orders-cal-day.out{opacity:0.45;}
+  .orders-cal-day.weekend,.orders-cal-day.holiday{background:var(--card-alt);}
+  .orders-cal-day.today{border:2px solid var(--accent);}
+  .ocd-num{font-size:12px;font-weight:700;color:var(--text);display:flex;gap:4px;align-items:baseline;min-width:0;}
+  .ocd-hol{font-size:10px;font-weight:600;color:#B7791F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ocd-chip{display:block;width:100%;text-align:left;border:none;border-radius:5px;padding:2px 5px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit;}
+  .ocd-chip.k-pedido{background:rgba(100,116,139,0.14);color:#475569;}
+  .ocd-chip.k-aguardando{background:rgba(37,99,235,0.14);color:#1D4ED8;}
+  .ocd-chip.k-atrasado{background:rgba(192,57,43,0.15);color:#B42318;}
+  .ocd-chip.k-entregue{background:rgba(21,128,61,0.14);color:#15803D;}
+  body.theme-dark .ocd-chip.k-pedido{color:#CBD5E1;} body.theme-dark .ocd-chip.k-aguardando{color:#93C5FD;}
+  body.theme-dark .ocd-chip.k-atrasado{color:#FCA5A5;} body.theme-dark .ocd-chip.k-entregue{color:#86EFAC;}
+  .orders-hist-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+  .orders-hist-filters input{min-width:220px;}
+  .orders-hist-stats{font-size:12.5px;color:var(--text-secondary);margin:0 0 8px;}
+  .orders-table{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .ot-row{display:grid;grid-template-columns:90px minmax(120px,1.1fr) minmax(160px,2.2fr) 90px 90px 170px;gap:10px;align-items:center;padding:9px 14px;border:none;border-top:1px solid var(--border);background:transparent;width:100%;text-align:left;font-size:13px;color:var(--text);font-family:inherit;cursor:pointer;}
+  .ot-row:hover{background:var(--card-alt);}
+  .ot-head{border-top:none;font-size:11.5px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.3px;cursor:default;background:var(--card-alt);}
+  .ot-sala{font-weight:600;}
+  .ot-items{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-secondary);}
+  .ot-items b{color:var(--text);margin-right:4px;}
+  .hol-list{max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:8px;padding:6px 10px;margin-top:8px;}
+  .hol-year{font-weight:700;font-size:12px;color:var(--text-secondary);margin:8px 0 4px;}
+  .hol-item{display:flex;gap:8px;align-items:center;font-size:13px;padding:3px 0;color:var(--text);}
+  .hol-item.wk{opacity:0.6;}
+  .hol-d{min-width:78px;font-variant-numeric:tabular-nums;color:var(--text-secondary);}
+  .hol-add{display:flex;gap:6px;flex-wrap:wrap;}
+  .hol-add input[type=text]{flex:1 1 160px;}
+  @media (max-width: 760px){
+    .ot-row{grid-template-columns:1fr 1fr;row-gap:4px;}
+    .ot-head{display:none;}
+    .orders-cal-grid{grid-template-columns:repeat(7,minmax(0,1fr));}
+    .orders-cal-day{min-height:64px;}
+    .ocd-chip{font-size:9.5px;padding:1px 3px;}
+    .orders-board{grid-template-columns:1fr;}
+  }
   .img-opts-group > label{display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;}
   .img-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
   .copy-check.disabled{opacity:0.45;cursor:default;}
@@ -772,7 +873,7 @@ const STORAGE_KEY = 'checklist:conceito-engenharia';
 // Muda a cada vez que a estrutura da página é atualizada. Na primeira vez que
 // uma versão nova abre, o app guarda uma cópia de segurança dos dados ANTES
 // de mexer em qualquer coisa.
-const APP_VERSION = '2026-11-30-b';
+const APP_VERSION = '2026-12-02-a';
 
 // dados originais levantados (sala -> funcionario -> [tarefas])
 const BASE_SEED = {};
@@ -1224,6 +1325,8 @@ function buildPayload(state){
     orphanSchedule: state.orphanSchedule,
     customSalas: state.customSalas,
     projectLinks: state.projectLinks,
+    orders: state.orders || {},
+    holidays: state.holidays || { extra: {}, off: {} },
     appVersion: APP_VERSION,
     lastUpdated: state.lastUpdated
   };
@@ -1251,6 +1354,8 @@ async function loadState(){
   let storedAppVersion = null;
   let hadStoredData = false;
   let storedSubitems = {};
+  let storedOrders = {};
+  let storedHolidays = { extra: {}, off: {} };
   let lastUpdated = null;
 
   try{
@@ -1290,6 +1395,8 @@ async function loadState(){
       });
     }
     if (parsed && parsed.lastUpdated) lastUpdated = parsed.lastUpdated;
+    if (parsed && parsed.orders) storedOrders = normalizeOrders(JSON.parse(JSON.stringify(parsed.orders)));
+    if (parsed && parsed.holidays) storedHolidays = normalizeHolidays(JSON.parse(JSON.stringify(parsed.holidays)));
   }catch(e){
     // ainda não existe nada salvo para esta obra, segue com storedDone vazio
   }
@@ -1355,6 +1462,7 @@ async function loadState(){
     materialDependency: storedMaterialDependency,
     priority: storedPriority, teamOrder: storedTeamOrder, future: storedFuture, progress: storedProgress, dates: storedDates, baseTemplate: storedBaseTemplate, projectDocs: storedProjectDocs, subitems: storedSubitems,
     orphanDone, orphanSchedule,
+    orders: storedOrders, holidays: storedHolidays,
     done, schedule, lastUpdated
   };
   await saveState(state, false);
@@ -1371,7 +1479,7 @@ function employeesFromSeed(seed){
 }
 
 let appState = null;
-let activeSection = 'obras'; // 'obras' | 'calendario' | 'prestadores' | 'arquivadas'
+let activeSection = 'obras'; // 'obras' | 'calendario' | 'prestadores' | 'compras' | 'pedidos' | 'arquivadas'
 let activeEmployee = null;
 let activeSala = null;
 let organizeSala = null; // sala cujas equipes estão sendo reordenadas (modo "Organizar equipes")
@@ -1539,50 +1647,29 @@ async function copyToClipboard(text, fallbackEl){
     return document.execCommand('copy');
   }catch(e){ return false; }
 }
-function showCopyPlanModal(sala){
-  const teams = teamsOfSala(appState, sala);
-  const opts = getCopyOpts();
-  const esc = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  const OPT_LABELS = [
-    ['subitens', 'Subitens'], ['dias', 'Dias da semana'], ['prazo', 'Prazos'],
-    ['progresso', 'Progresso (%)'], ['futuras', 'Atividades futuras'], ['concluidas', 'Atividades concluídas']
-  ];
-  openModal(`
-    <h3>Copiar planejamento — ${esc(sala)}</h3>
+/* ---------- seletor de período (mini calendário) — usado no "Copiar planejamento" e no "Baixar imagem" ---------- */
+function periodPickerHtml(prefix){
+  return `
     <div class="modal-field">
-      <label>Período da semana <span class="period-label" id="period-label"></span></label>
+      <label>Período da semana <span class="period-label" id="${prefix}period-label"></span></label>
       <div class="period-row">
-        <button type="button" class="mode-btn" id="period-this">Esta semana</button>
-        <button type="button" class="mode-btn" id="period-next">Próxima semana</button>
-        <button type="button" class="mode-btn" id="period-none">Sem período</button>
+        <button type="button" class="mode-btn" id="${prefix}period-this">Esta semana</button>
+        <button type="button" class="mode-btn" id="${prefix}period-next">Próxima semana</button>
+        <button type="button" class="mode-btn" id="${prefix}period-none">Sem período</button>
       </div>
-      <div class="mini-cal" id="mini-cal"></div>
+      <div class="mini-cal" id="${prefix}mini-cal"></div>
       <div class="modal-hint">Clique no primeiro e no último dia. Para recomeçar, clique de novo em qualquer dia.</div>
-    </div>
-    <div class="modal-field">
-      <label>Equipes</label>
-      <div class="copy-checks" id="copy-teams">${teams.map((t, i) => `<label class="copy-check"><input type="checkbox" data-team="${i}" checked /> ${esc(t)}</label>`).join('')}</div>
-    </div>
-    <div class="modal-field">
-      <label>Incluir também</label>
-      <div class="copy-checks" id="copy-opts">${OPT_LABELS.map(([k, l]) => `<label class="copy-check"><input type="checkbox" data-opt="${k}" ${opts[k] ? 'checked' : ''} /> ${l}</label>`).join('')}</div>
-    </div>
-    <div class="modal-field">
-      <label for="copy-preview">Texto (você pode ajustar antes de copiar)</label>
-      <textarea id="copy-preview" rows="12" class="copy-preview"></textarea>
-    </div>
-    <div class="modal-actions">
-      <button class="modal-btn modal-btn-cancel" id="copy-close">Fechar</button>
-      <button class="modal-btn modal-btn-confirm" id="copy-go">📋 Copiar texto</button>
-    </div>
-  `);
-  const prev = document.getElementById('copy-preview');
-  const goBtn = document.getElementById('copy-go');
+    </div>`;
+}
+/** Liga o mini calendário (já no modal). O período escolhido fica lembrado enquanto a página está aberta. */
+function mountPeriodPicker(prefix, onChange){
+  const $ = id => document.getElementById(prefix + id);
   let period = lastPlanPeriod ? Object.assign({}, lastPlanPeriod) : defaultPlanPeriod();
   let calMonth = (period.start || ymdOf(new Date())).slice(0, 7);
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const changed = () => { lastPlanPeriod = Object.assign({}, period); if (onChange) onChange(period); };
   const drawCal = () => {
-    const cal = document.getElementById('mini-cal');
+    const cal = $('mini-cal');
     const [y, m] = calMonth.split('-').map(Number);
     const first = calMonth + '-01';
     const gridStart = mondayOfYmd(first);
@@ -1609,26 +1696,68 @@ function showCopyPlanModal(sala){
       if (!period.start || period.end) period = { start: d, end: null };
       else if (d < period.start) period = { start: d, end: period.start };
       else period = { start: period.start, end: d };
-      drawCal(); refresh();
+      drawCal(); changed();
     });
-    document.getElementById('period-label').textContent = planPeriodLabel(period) ? '· ' + planPeriodLabel(period) : '· sem período';
+    $('period-label').textContent = planPeriodLabel(period) ? '· ' + planPeriodLabel(period) : '· sem período';
   };
-  const setPeriod = p => { period = p; if (p.start) calMonth = p.start.slice(0, 7); drawCal(); refresh(); };
-  document.getElementById('period-this').onclick = () => setPeriod(workWeek(0));
-  document.getElementById('period-next').onclick = () => setPeriod(workWeek(1));
-  document.getElementById('period-none').onclick = () => setPeriod({ start: null, end: null });
+  const setPeriod = p => { period = p; if (p.start) calMonth = p.start.slice(0, 7); drawCal(); changed(); };
+  $('period-this').onclick = () => setPeriod(workWeek(0));
+  $('period-next').onclick = () => setPeriod(workWeek(1));
+  $('period-none').onclick = () => setPeriod({ start: null, end: null });
+  drawCal();
+  return { get: () => Object.assign({}, period) };
+}
+
+/** Texto da semana que vai ao lado do nome na imagem: "SEMANA 30/11 ATÉ 04/12". */
+function imageWeekLabel(period){
+  if (!period || !period.start) return '';
+  if (!period.end || period.end === period.start) return 'DIA ' + dmOf(period.start);
+  return 'SEMANA ' + dmOf(period.start) + ' ATÉ ' + dmOf(period.end);
+}
+
+function showCopyPlanModal(sala){
+  const teams = teamsOfSala(appState, sala);
+  const opts = getCopyOpts();
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const OPT_LABELS = [
+    ['subitens', 'Subitens'], ['dias', 'Dias da semana'], ['prazo', 'Prazos'],
+    ['progresso', 'Progresso (%)'], ['futuras', 'Atividades futuras'], ['concluidas', 'Atividades concluídas']
+  ];
+  openModal(`
+    <h3>Copiar planejamento — ${esc(sala)}</h3>
+    ${periodPickerHtml('')}
+    <div class="modal-field">
+      <label>Equipes</label>
+      <div class="copy-checks" id="copy-teams">${teams.map((t, i) => `<label class="copy-check"><input type="checkbox" data-team="${i}" checked /> ${esc(t)}</label>`).join('')}</div>
+    </div>
+    <div class="modal-field">
+      <label>Incluir também</label>
+      <div class="copy-checks" id="copy-opts">${OPT_LABELS.map(([k, l]) => `<label class="copy-check"><input type="checkbox" data-opt="${k}" ${opts[k] ? 'checked' : ''} /> ${l}</label>`).join('')}</div>
+    </div>
+    <div class="modal-field">
+      <label for="copy-preview">Texto (você pode ajustar antes de copiar)</label>
+      <textarea id="copy-preview" rows="12" class="copy-preview"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" id="copy-close">Fechar</button>
+      <button class="modal-btn modal-btn-confirm" id="copy-go">📋 Copiar texto</button>
+    </div>
+  `);
+  const prev = document.getElementById('copy-preview');
+  const goBtn = document.getElementById('copy-go');
+  const picker = mountPeriodPicker('', () => refresh());
   const refresh = () => {
     const o = Object.assign({}, COPY_OPTS_DEFAULT);
     document.querySelectorAll('#copy-opts input').forEach(c => { o[c.dataset.opt] = c.checked; });
     setCopyOpts(o);
     const chosen = [];
     document.querySelectorAll('#copy-teams input').forEach(c => { if (c.checked) chosen.push(teams[Number(c.dataset.team)]); });
+    const period = picker.get();
     lastPlanPeriod = Object.assign({}, period);
     prev.value = buildPlanText(appState, sala, o, chosen, period);
     goBtn.textContent = '📋 Copiar texto';
   };
   document.querySelectorAll('#copy-teams input, #copy-opts input').forEach(c => c.addEventListener('change', refresh));
-  drawCal();
   refresh();
   document.getElementById('copy-close').onclick = closeModal;
   goBtn.onclick = async () => {
@@ -1782,6 +1911,7 @@ function renameSala(state, oldName, newName){
   if (name === BASE_VIEW_ID || state.seed[name]) return 'Já existe uma sala com esse nome.';
   ['customSeed', 'customSalas', 'archived', 'projectDocs', 'projectLinks', 'teamOrder'].forEach(m => moveSalaKey(state[m], oldName, name));
   remapTaskKeys(state, p => p.sala === oldName ? { func: p.func, sala: name, text: p.text } : null);
+  Object.values(state.orders || {}).forEach(o => { if (o.sala === oldName) o.sala = name; });
   state.seed = mergeSeed(BASE_SEED, state.customSeed, state.hiddenTasks, state.customSalas);
   return null;
 }
@@ -1836,6 +1966,7 @@ function deleteSala(state, sala){
     if (!src) return;
     Object.keys(src).forEach(k => { if (parseKey(k).sala === sala) delete src[k]; });
   });
+  Object.keys(state.orders || {}).forEach(id => { if (state.orders[id].sala === sala) delete state.orders[id]; });
   state.seed = mergeSeed(BASE_SEED, state.customSeed, state.hiddenTasks, state.customSalas);
   return true;
 }
@@ -2296,6 +2427,7 @@ function renderHeaderProgress(state){
 }
 
 const NAV_ICONS = {
+  pedidos: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>',
   obras: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>',
   calendario: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
   prestadores: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
@@ -2308,6 +2440,7 @@ const NAV_SECTIONS = [
   { key: 'calendario', label: 'Calendário semanal', hasSublist: false },
   { key: 'prestadores', label: 'Prestadores', hasSublist: true },
   { key: 'compras', label: 'Compras', hasSublist: false },
+  { key: 'pedidos', label: 'Pedidos de material', hasSublist: false },
   { key: 'arquivadas', label: 'Arquivadas', hasSublist: true }
 ];
 
@@ -2330,7 +2463,10 @@ function renderNav(state){
 
     const btn = document.createElement('button');
     btn.className = 'nav-btn' + (activeSection === key ? ' active' : '') + (activeSection === key && hasSublist ? ' expanded' : '');
-    btn.innerHTML = `<span class="nav-icon">${NAV_ICONS[key]}</span><span class="nav-label">${label}</span>` + (hasSublist ? '<span class="nav-arrow">▶</span>' : '');
+    const lateN = key === 'pedidos' ? lateOrdersCount(state) : 0;
+    btn.innerHTML = `<span class="nav-icon">${NAV_ICONS[key]}</span><span class="nav-label">${label}</span>` +
+      (lateN ? `<span class="nav-badge" title="${lateN} pedido(s) atrasado(s)">${lateN}</span>` : '') +
+      (hasSublist ? '<span class="nav-arrow">▶</span>' : '');
     btn.onclick = () => {
       activeSection = key;
       render();
@@ -3037,6 +3173,14 @@ function renderSalaDetail(state, sala, isArchivedView){
   };
   actionsLeft.appendChild(archiveBtn);
 
+  if (!isArchivedView){
+    const orderBtn = document.createElement('button');
+    orderBtn.className = 'archive-btn order-sala-btn no-capture';
+    orderBtn.textContent = '📦 Pedido de material';
+    orderBtn.onclick = () => showOrderModal(null, sala);
+    actionsLeft.insertBefore(orderBtn, actionsLeft.children[1] || null);
+  }
+
   const deleteSalaBtn = document.createElement('button');
   deleteSalaBtn.className = 'archive-btn delete-sala-btn no-capture';
   deleteSalaBtn.textContent = '🗑 Apagar sala';
@@ -3106,6 +3250,10 @@ function renderSalaDetail(state, sala, isArchivedView){
     emptyEl.className = 'empty';
     emptyEl.textContent = 'Nenhuma tarefa cadastrada para esta sala.';
     contentEl.appendChild(emptyEl);
+  }
+
+  if (!isArchivedView || orderList(state).some(o => o.sala === sala)){
+    contentEl.appendChild(renderSalaOrdersBlock(state, sala));
   }
 
   contentEl.appendChild(renderWeekCalendar(
@@ -3562,6 +3710,758 @@ function renderBaseEditor(state){
   contentEl.appendChild(board);
 }
 
+/* =====================================================================
+ * PEDIDOS DE MATERIAL
+ * O encarregado manda o pedido no grupo; aqui ele é lançado com a data do
+ * pedido. O material tem até 5 dias úteis para chegar, contando o próprio dia
+ * do pedido como o 1º (pedido na segunda → prazo na sexta → na segunda seguinte
+ * já aparece como "Atrasado"). Fins de semana e feriados não contam.
+ *
+ * state.orders[id] = { sala, date (aaaa-mm-dd), items: [{text, done}],
+ *                      deliveredAt (aaaa-mm-dd ou null), note, createdAt }
+ * O status não é guardado: sai das datas (entregue / atrasado / aguardando).
+ * state.holidays = { extra: { 'aaaa-mm-dd': 'nome' }, off: { 'aaaa-mm-dd': true } }
+ * ===================================================================== */
+const ORDER_BIZ_DAYS = 5;
+let ordersView = 'obra';        // 'obra' | 'calendario' | 'historico'
+let ordersSalaFilter = '';      // '' = todas as salas
+let ordersStatusFilter = '';    // '' | 'aguardando' | 'atrasado' | 'entregue' | 'entregue-atraso'
+let ordersSearch = '';
+let ordersCalMonth = null;      // 'aaaa-mm'
+const openDeliveredGroups = new Set();
+
+function todayYmd(){ return localDateStr(0); }
+
+/* ---------- feriados ---------- */
+function easterSunday(year){
+  // algoritmo de Meeus/Jones/Butcher
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return year + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+}
+const _natHolCache = {};
+function nationalHolidays(year){
+  if (_natHolCache[year]) return _natHolCache[year];
+  const y = String(year);
+  const out = {
+    [y + '-01-01']: 'Confraternização Universal',
+    [y + '-04-21']: 'Tiradentes',
+    [y + '-05-01']: 'Dia do Trabalho',
+    [y + '-09-07']: 'Independência do Brasil',
+    [y + '-10-12']: 'Nossa Senhora Aparecida',
+    [y + '-11-02']: 'Finados',
+    [y + '-11-15']: 'Proclamação da República',
+    [y + '-11-20']: 'Dia da Consciência Negra',
+    [y + '-12-25']: 'Natal'
+  };
+  const easter = easterSunday(year);
+  out[addDaysYmd(easter, -48)] = 'Carnaval (segunda)';
+  out[addDaysYmd(easter, -47)] = 'Carnaval (terça)';
+  out[addDaysYmd(easter, -2)] = 'Sexta-feira Santa';
+  out[addDaysYmd(easter, 60)] = 'Corpus Christi';
+  _natHolCache[year] = out;
+  return out;
+}
+function getHolidays(state){
+  if (!state.holidays) state.holidays = { extra: {}, off: {} };
+  if (!state.holidays.extra) state.holidays.extra = {};
+  if (!state.holidays.off) state.holidays.off = {};
+  return state.holidays;
+}
+/** Nome do feriado nesse dia (já considerando os desmarcados e os locais), ou ''. */
+function holidayName(state, ymd){
+  const h = getHolidays(state);
+  if (h.extra[ymd]) return h.extra[ymd];
+  const nat = nationalHolidays(Number(ymd.slice(0, 4)))[ymd];
+  if (nat && !h.off[ymd]) return nat;
+  return '';
+}
+function isBusinessDay(state, ymd){
+  const dow = dateOfYmd(ymd).getDay();
+  if (dow === 0 || dow === 6) return false;
+  return !holidayName(state, ymd);
+}
+/** Último dia para o material chegar: o dia do pedido conta como o 1º dia útil. */
+function orderDeadline(state, date){
+  let d = date;
+  let guard = 0;
+  while (!isBusinessDay(state, d) && guard++ < 30) d = addDaysYmd(d, 1);
+  let count = 1;
+  guard = 0;
+  while (count < ORDER_BIZ_DAYS && guard++ < 60){
+    d = addDaysYmd(d, 1);
+    if (isBusinessDay(state, d)) count++;
+  }
+  return d;
+}
+/** Dias úteis depois do prazo, até `until` (inclusive). */
+function bizDaysAfter(state, deadline, until){
+  let n = 0, d = deadline, guard = 0;
+  while (d < until && guard++ < 1000){
+    d = addDaysYmd(d, 1);
+    if (isBusinessDay(state, d)) n++;
+  }
+  return n;
+}
+
+/* ---------- pedidos: dados ---------- */
+function getOrders(state){
+  if (!state.orders) state.orders = {};
+  return state.orders;
+}
+function orderList(state){
+  const o = getOrders(state);
+  return Object.keys(o).map(id => Object.assign({ id }, o[id]));
+}
+/** Situação do pedido hoje. */
+function orderInfo(state, order, today){
+  today = today || todayYmd();
+  const deadline = orderDeadline(state, order.date);
+  const items = order.items || [];
+  const doneCount = items.filter(i => i.done).length;
+  if (order.deliveredAt){
+    const lateDays = order.deliveredAt > deadline ? bizDaysAfter(state, deadline, order.deliveredAt) : 0;
+    return { status: 'entregue', deadline, lateDays, doneCount, total: items.length, label: lateDays ? 'Entregue com atraso' : 'Entregue' };
+  }
+  // vira "atrasado" no 1º dia útil depois do prazo (pedido na segunda → atrasado na segunda seguinte)
+  const lateDays = today > deadline ? bizDaysAfter(state, deadline, today) : 0;
+  if (lateDays >= 1){
+    return { status: 'atrasado', deadline, lateDays, doneCount, total: items.length, label: 'Atrasado' };
+  }
+  return { status: 'aguardando', deadline, lateDays: 0, doneCount, total: items.length, label: 'Solicitado' };
+}
+/**
+ * Transforma a mensagem colada em itens: uma linha = um item. Tira marcadores
+ * (-, •, *), o cabeçalho que o WhatsApp põe ao copiar ("[02/12/2026 09:10] João: ")
+ * e o negrito do WhatsApp (*texto*). Linhas vazias são ignoradas.
+ */
+function parseOrderText(text){
+  let detectedDate = null;
+  const items = [];
+  String(text || '').split(/\r?\n/).forEach(raw => {
+    let line = raw.trim();
+    const wa = line.match(/^\[(\d{1,2})\/(\d{1,2})\/(\d{2,4})[^\]]*\]\s*[^:]{1,60}:\s*/);
+    if (wa){
+      if (!detectedDate){
+        const yy = wa[3].length === 2 ? '20' + wa[3] : wa[3];
+        detectedDate = yy + '-' + wa[2].padStart(2, '0') + '-' + wa[1].padStart(2, '0');
+      }
+      line = line.slice(wa[0].length);
+    }
+    line = line.replace(/^\*([^*]+)\*$/, '$1').replace(/^_([^_]+)_$/, '$1').trim(); // negrito/itálico do WhatsApp
+    line = line.replace(/^([-•*–—·>]+|\d{1,3}[)\-]\s)\s*/, '').trim();
+    line = line.replace(/^\*([^*]+)\*$/, '$1').trim();
+    if (line) items.push(line);
+  });
+  return { items, detectedDate };
+}
+function newOrderId(){ return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function addOrder(state, sala, date, itemTexts, note){
+  const id = newOrderId();
+  getOrders(state)[id] = {
+    sala, date, items: itemTexts.map(t => ({ text: t, done: false })),
+    deliveredAt: null, note: note || '', createdAt: new Date().toISOString()
+  };
+  return id;
+}
+/** Edita mantendo o ✓ dos itens que continuaram iguais. */
+function updateOrder(state, id, sala, date, itemTexts, note){
+  const o = getOrders(state)[id];
+  if (!o) return;
+  const doneByText = {};
+  (o.items || []).forEach(i => { if (i.done) doneByText[i.text] = true; });
+  o.sala = sala; o.date = date; o.note = note || '';
+  o.items = itemTexts.map(t => ({ text: t, done: !!doneByText[t] }));
+  syncDelivered(o);
+}
+/** Todos os itens com ✓ → entregue hoje; algum sem ✓ → volta a aguardar. */
+function syncDelivered(o, when){
+  const items = o.items || [];
+  const all = items.length > 0 && items.every(i => i.done);
+  if (all && !o.deliveredAt) o.deliveredAt = when || todayYmd();
+  if (!all) o.deliveredAt = null;
+}
+function setOrderItemDone(state, id, idx, done){
+  const o = getOrders(state)[id];
+  if (!o || !o.items[idx]) return;
+  o.items[idx].done = !!done;
+  syncDelivered(o);
+}
+function setOrderDelivered(state, id, delivered, when){
+  const o = getOrders(state)[id];
+  if (!o) return;
+  (o.items || []).forEach(i => { i.done = !!delivered; });
+  o.deliveredAt = delivered ? (when || todayYmd()) : null;
+}
+function deleteOrder(state, id){ delete getOrders(state)[id]; }
+function normalizeOrders(raw){
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(id => {
+    const o = raw[id];
+    if (!o || typeof o.sala !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(o.date || '')) return;
+    const arr = Array.isArray(o.items) ? o.items : Object.values(o.items || {});
+    const items = arr.filter(i => i && typeof i.text === 'string' && i.text.trim()).map(i => ({ text: i.text, done: !!i.done }));
+    out[id] = {
+      sala: o.sala, date: o.date, items,
+      deliveredAt: /^\d{4}-\d{2}-\d{2}$/.test(o.deliveredAt || '') ? o.deliveredAt : null,
+      note: typeof o.note === 'string' ? o.note : '',
+      createdAt: o.createdAt || ''
+    };
+  });
+  return out;
+}
+function normalizeHolidays(raw){
+  const out = { extra: {}, off: {} };
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw.extra || {}).forEach(d => { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) out.extra[d] = String(raw.extra[d] || 'Feriado local'); });
+  Object.keys(raw.off || {}).forEach(d => { if (/^\d{4}-\d{2}-\d{2}$/.test(d) && raw.off[d]) out.off[d] = true; });
+  return out;
+}
+function lateOrdersCount(state){
+  const t = todayYmd();
+  return orderList(state).filter(o => orderInfo(state, o, t).status === 'atrasado').length;
+}
+
+/* ---------- textos ---------- */
+const DOW_SHORT = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+function dmDow(ymd){ return DOW_SHORT[dateOfYmd(ymd).getDay()] + ' ' + dmOf(ymd); }
+function orderStatusText(info){
+  if (info.status === 'atrasado') return `Atrasado · ${info.lateDays} dia${info.lateDays > 1 ? 's' : ''} út${info.lateDays > 1 ? 'eis' : 'il'}`;
+  if (info.status === 'entregue' && info.lateDays) return `Entregue com ${info.lateDays} dia${info.lateDays > 1 ? 's' : ''} de atraso`;
+  return info.label;
+}
+function buildChargeText(state, order){
+  const info = orderInfo(state, order);
+  const pend = (order.items || []).filter(i => !i.done);
+  const lines = [
+    '*PEDIDO DE MATERIAL ATRASADO*',
+    '*' + order.sala + '*',
+    `Pedido em ${dmOf(order.date)} · prazo de chegada ${dmOf(info.deadline)} · ${info.lateDays} dia${info.lateDays > 1 ? 's' : ''} út${info.lateDays > 1 ? 'eis' : 'il'} de atraso`,
+    '',
+    pend.length < (order.items || []).length ? 'Itens que ainda não chegaram:' : 'Itens:'
+  ].concat(pend.map(i => '- ' + i.text));
+  if (order.note) lines.push('', 'Obs.: ' + order.note);
+  return lines.join('\n');
+}
+
+/* ---------- salvar com segurança ---------- */
+async function saveOrdersChange(mutate){
+  const snapshot = JSON.stringify({ orders: getOrders(appState), holidays: getHolidays(appState) });
+  mutate();
+  const ok = await saveState(appState);
+  if (!ok){
+    const p = JSON.parse(snapshot);
+    appState.orders = p.orders; appState.holidays = p.holidays;
+    alert('Não foi possível salvar agora. Tente novamente em instantes.');
+  }
+  render();
+  return ok;
+}
+
+/* ---------- card de um pedido ---------- */
+function renderOrderCard(state, order, opts){
+  opts = opts || {};
+  const info = orderInfo(state, order);
+  const el = document.createElement('div');
+  el.className = 'order-card st-' + info.status + (info.status === 'entregue' && info.lateDays ? ' late-delivered' : '');
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  el.innerHTML = `
+    <div class="order-top">
+      <span class="order-pill">${orderStatusText(info)}</span>
+      ${opts.showSala ? `<span class="order-sala">${esc(order.sala)}</span>` : ''}
+      <span class="order-dates">Pedido <b>${dmDow(order.date)}</b> · chega até <b>${dmDow(info.deadline)}</b>${order.deliveredAt ? ` · entregue <b>${dmDow(order.deliveredAt)}</b>` : ''}</span>
+    </div>
+    <ul class="order-items"></ul>
+    ${order.note ? `<div class="order-note">Obs.: ${esc(order.note)}</div>` : ''}
+    <div class="order-actions no-capture"></div>`;
+  const ul = el.querySelector('.order-items');
+  (order.items || []).forEach((it, idx) => {
+    const li = document.createElement('li');
+    li.className = it.done ? 'done' : '';
+    li.innerHTML = `<label><input type="checkbox" ${it.done ? 'checked' : ''} /> <span>${esc(it.text)}</span></label>`;
+    li.querySelector('input').onchange = e => saveOrdersChange(() => setOrderItemDone(state, order.id, idx, e.target.checked));
+    ul.appendChild(li);
+  });
+  const act = el.querySelector('.order-actions');
+  const mk = (txt, cls, fn, title) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'order-btn ' + (cls || ''); b.textContent = txt;
+    if (title) b.title = title;
+    b.onclick = fn; act.appendChild(b); return b;
+  };
+  if (info.status !== 'entregue'){
+    mk('✓ Chegou tudo', 'ok', () => saveOrdersChange(() => setOrderDelivered(state, order.id, true)), 'Marca todos os itens como entregues hoje');
+  } else {
+    mk('↺ Reabrir', '', () => saveOrdersChange(() => setOrderDelivered(state, order.id, false)), 'Volta o pedido para "aguardando"');
+  }
+  if (info.status === 'atrasado'){
+    const b = mk('📋 Copiar cobrança', 'warn', async () => {
+      const ta = document.createElement('textarea');
+      ta.value = buildChargeText(state, order);
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      const ok = await copyToClipboard(ta.value, ta);
+      ta.remove();
+      b.textContent = ok ? '✓ Copiado!' : 'Não foi possível copiar';
+      setTimeout(() => { b.textContent = '📋 Copiar cobrança'; }, 2200);
+    }, 'Texto para cobrar no WhatsApp');
+  }
+  mk('✎ Editar', '', () => showOrderModal(order.id));
+  mk('🗑', 'danger', () => {
+    if (!confirm('Apagar este pedido de ' + dmOf(order.date) + ' (' + order.sala + ')?')) return;
+    if (opts.inModal) closeModal();
+    saveOrdersChange(() => deleteOrder(state, order.id));
+  }, 'Apagar pedido');
+  return el;
+}
+
+function sortOpenOrders(state, list){
+  const t = todayYmd();
+  const rank = { atrasado: 0, aguardando: 1, entregue: 2 };
+  return list.map(o => ({ o, i: orderInfo(state, o, t) }))
+    .sort((a, b) => rank[a.i.status] - rank[b.i.status] || a.i.deadline.localeCompare(b.i.deadline) || a.o.date.localeCompare(b.o.date))
+    .map(x => x.o);
+}
+
+/* ---------- bloco dentro da sala ---------- */
+function renderSalaOrdersBlock(state, sala){
+  const wrap = document.createElement('div');
+  wrap.className = 'sala-orders no-capture';
+  const mine = orderList(state).filter(o => o.sala === sala);
+  const t = todayYmd();
+  const open = sortOpenOrders(state, mine.filter(o => !o.deliveredAt));
+  const delivered = mine.filter(o => o.deliveredAt);
+  const late = open.filter(o => orderInfo(state, o, t).status === 'atrasado').length;
+  wrap.innerHTML = `
+    <div class="sala-orders-head">
+      <h3>📦 Pedidos de material ${late ? `<span class="nav-badge">${late} atrasado${late > 1 ? 's' : ''}</span>` : ''}</h3>
+      <div class="sala-orders-actions">
+        ${mine.length ? `<button type="button" class="archive-btn" data-act="hist">Histórico da sala (${mine.length})</button>` : ''}
+        <button type="button" class="add-task-btn" data-act="new">+ Pedido de material</button>
+      </div>
+    </div>`;
+  wrap.querySelector('[data-act="new"]').onclick = () => showOrderModal(null, sala);
+  const h = wrap.querySelector('[data-act="hist"]');
+  if (h) h.onclick = () => { activeSection = 'pedidos'; ordersView = 'historico'; ordersSalaFilter = sala; render(); };
+  const list = document.createElement('div');
+  list.className = 'order-list';
+  if (!open.length){
+    list.innerHTML = `<div class="order-empty">Nenhum pedido aguardando entrega${delivered.length ? ` · ${delivered.length} já entregue${delivered.length > 1 ? 's' : ''}` : ''}.</div>`;
+  }
+  open.forEach(o => list.appendChild(renderOrderCard(state, o)));
+  wrap.appendChild(list);
+  return wrap;
+}
+
+/* ---------- aba Pedidos ---------- */
+function renderOrdersSection(state){
+  const contentEl = document.getElementById('content');
+  const t = todayYmd();
+  const all = orderList(state);
+  const infos = all.map(o => orderInfo(state, o, t));
+  const nLate = infos.filter(i => i.status === 'atrasado').length;
+  const nWait = infos.filter(i => i.status === 'aguardando').length;
+  const monthKey = t.slice(0, 7);
+  const nDelivMonth = all.filter(o => o.deliveredAt && o.deliveredAt.slice(0, 7) === monthKey).length;
+
+  const nameEl = document.createElement('div');
+  nameEl.className = 'employee-name';
+  nameEl.textContent = 'Pedidos de material';
+  contentEl.appendChild(nameEl);
+
+  const salasWithOrders = Array.from(new Set(all.map(o => o.sala)));
+  const activeSalas = Object.keys(state.seed).filter(s => !state.archived[s]);
+  const salaOpts = Array.from(new Set(activeSalas.concat(salasWithOrders))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  if (ordersSalaFilter && !salaOpts.includes(ordersSalaFilter)) ordersSalaFilter = '';
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+  const bar = document.createElement('div');
+  bar.className = 'orders-toolbar no-capture';
+  bar.innerHTML = `
+    <div class="orders-summary">
+      <button type="button" class="sum-chip st-atrasado" data-st="atrasado"><b>${nLate}</b> atrasado${nLate === 1 ? '' : 's'}</button>
+      <button type="button" class="sum-chip st-aguardando" data-st="aguardando"><b>${nWait}</b> aguardando</button>
+      <button type="button" class="sum-chip st-entregue" data-st="entregue"><b>${nDelivMonth}</b> entregue${nDelivMonth === 1 ? '' : 's'} no mês</button>
+    </div>
+    <div class="orders-controls">
+      <div class="mode-toggle orders-views">
+        <button type="button" class="mode-btn${ordersView === 'obra' ? ' active' : ''}" data-view="obra">Por obra</button>
+        <button type="button" class="mode-btn${ordersView === 'calendario' ? ' active' : ''}" data-view="calendario">Calendário</button>
+        <button type="button" class="mode-btn${ordersView === 'historico' ? ' active' : ''}" data-view="historico">Histórico</button>
+      </div>
+      <select id="orders-sala" class="orders-select" aria-label="Filtrar por sala">
+        <option value="">Todas as salas</option>
+        ${salaOpts.map(s => `<option value="${esc(s)}"${s === ordersSalaFilter ? ' selected' : ''}>${esc(s)}</option>`).join('')}
+      </select>
+      <button type="button" class="archive-btn" id="orders-holidays">📅 Feriados</button>
+      <button type="button" class="add-task-btn" id="orders-new">+ Novo pedido</button>
+    </div>`;
+  contentEl.appendChild(bar);
+  bar.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { ordersView = b.dataset.view; render(); });
+  bar.querySelector('#orders-sala').onchange = e => { ordersSalaFilter = e.target.value; render(); };
+  bar.querySelector('#orders-new').onclick = () => showOrderModal(null, ordersSalaFilter || null);
+  bar.querySelector('#orders-holidays').onclick = showHolidaysModal;
+  bar.querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
+    ordersView = 'historico';
+    ordersStatusFilter = b.dataset.st;
+    render();
+  });
+
+  const filtered = all.filter(o => !ordersSalaFilter || o.sala === ordersSalaFilter);
+  if (ordersView === 'calendario') renderOrdersCalendar(state, contentEl, filtered);
+  else if (ordersView === 'historico') renderOrdersHistory(state, contentEl, filtered);
+  else renderOrdersBySala(state, contentEl, filtered);
+}
+
+function renderOrdersBySala(state, contentEl, list){
+  const bySala = {};
+  list.forEach(o => { (bySala[o.sala] = bySala[o.sala] || []).push(o); });
+  const t = todayYmd();
+  const salas = Object.keys(bySala).sort((a, b) => {
+    const late = s => bySala[s].filter(o => orderInfo(state, o, t).status === 'atrasado').length;
+    const open = s => bySala[s].filter(o => !o.deliveredAt).length;
+    return late(b) - late(a) || open(b) - open(a) || a.localeCompare(b, 'pt-BR');
+  });
+  if (!salas.length){
+    const e = document.createElement('div');
+    e.className = 'empty';
+    e.textContent = ordersSalaFilter ? 'Nenhum pedido lançado para esta sala ainda.' : 'Nenhum pedido lançado ainda. Use "+ Novo pedido" ou o botão "Pedido de material" dentro da sala.';
+    contentEl.appendChild(e);
+    return;
+  }
+  const board = document.createElement('div');
+  board.className = 'orders-board';
+  salas.forEach(sala => {
+    const orders = bySala[sala];
+    const open = sortOpenOrders(state, orders.filter(o => !o.deliveredAt));
+    const delivered = orders.filter(o => o.deliveredAt).sort((a, b) => b.deliveredAt.localeCompare(a.deliveredAt) || b.date.localeCompare(a.date));
+    const late = open.filter(o => orderInfo(state, o, t).status === 'atrasado').length;
+    const card = document.createElement('div');
+    card.className = 'orders-sala-card';
+    const head = document.createElement('div');
+    head.className = 'orders-sala-head';
+    head.innerHTML = `<h3></h3><span class="orders-sala-count">${open.length} em aberto${late ? ` · <b class="txt-late">${late} atrasado${late > 1 ? 's' : ''}</b>` : ''}</span>`;
+    head.querySelector('h3').textContent = sala;
+    const add = document.createElement('button');
+    add.type = 'button'; add.className = 'order-btn no-capture'; add.textContent = '+ Pedido';
+    add.onclick = () => showOrderModal(null, sala);
+    head.appendChild(add);
+    card.appendChild(head);
+    const body = document.createElement('div');
+    body.className = 'order-list';
+    if (!open.length){
+      const e = document.createElement('div'); e.className = 'order-empty'; e.textContent = 'Nada aguardando entrega.';
+      body.appendChild(e);
+    }
+    open.forEach(o => body.appendChild(renderOrderCard(state, o)));
+    if (delivered.length){
+      const isOpen = openDeliveredGroups.has(sala);
+      const tg = document.createElement('button');
+      tg.type = 'button'; tg.className = 'delivered-toggle no-capture';
+      tg.textContent = (isOpen ? '▾' : '▸') + ` Entregues (${delivered.length})`;
+      tg.onclick = () => { if (isOpen) openDeliveredGroups.delete(sala); else openDeliveredGroups.add(sala); render(); };
+      body.appendChild(tg);
+      if (isOpen) delivered.forEach(o => body.appendChild(renderOrderCard(state, o)));
+    }
+    card.appendChild(body);
+    board.appendChild(card);
+  });
+  contentEl.appendChild(board);
+}
+
+const MESES_PT = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+function renderOrdersCalendar(state, contentEl, list){
+  const t = todayYmd();
+  if (!ordersCalMonth) ordersCalMonth = t.slice(0, 7);
+  const [y, m] = ordersCalMonth.split('-').map(Number);
+  const wrap = document.createElement('div');
+  wrap.className = 'orders-cal';
+  const head = document.createElement('div');
+  head.className = 'orders-cal-head';
+  head.innerHTML = `
+    <button type="button" class="order-btn no-capture" data-nav="-1">◀</button>
+    <h3>${MESES_PT[m - 1].charAt(0).toUpperCase() + MESES_PT[m - 1].slice(1)} de ${y}</h3>
+    <button type="button" class="order-btn no-capture" data-nav="1">▶</button>
+    <button type="button" class="order-btn no-capture" data-nav="0">Hoje</button>
+    <div class="orders-cal-legend">
+      <span><i class="lg lg-pedido"></i>📤 Dia do pedido</span>
+      <span><i class="lg lg-aguardando"></i>🏁 Prazo · aguardando</span>
+      <span><i class="lg lg-atrasado"></i>🏁 Prazo · atrasado</span>
+      <span><i class="lg lg-entregue"></i>🏁 Prazo · entregue</span>
+    </div>`;
+  head.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => {
+    const n = Number(b.dataset.nav);
+    ordersCalMonth = n === 0 ? t.slice(0, 7) : ymdOf(new Date(y, m - 1 + n, 1)).slice(0, 7);
+    render();
+  });
+  wrap.appendChild(head);
+
+  const events = {};
+  const push = (d, ev) => { (events[d] = events[d] || []).push(ev); };
+  list.forEach(o => {
+    const info = orderInfo(state, o, t);
+    push(o.date, { kind: 'pedido', o, info });
+    push(info.deadline, { kind: 'prazo', o, info });
+  });
+
+  const grid = document.createElement('div');
+  grid.className = 'orders-cal-grid';
+  ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].forEach(d => {
+    const h = document.createElement('div'); h.className = 'orders-cal-dow'; h.textContent = d; grid.appendChild(h);
+  });
+  const gridStart = mondayOfYmd(ordersCalMonth + '-01');
+  for (let i = 0; i < 42; i++){
+    const d = addDaysYmd(gridStart, i);
+    if (i % 7 === 0 && i >= 28 && d.slice(0, 7) !== ordersCalMonth) break;
+    const cell = document.createElement('div');
+    const hol = holidayName(state, d);
+    const dow = dateOfYmd(d).getDay();
+    cell.className = 'orders-cal-day' + (d.slice(0, 7) !== ordersCalMonth ? ' out' : '') + (d === t ? ' today' : '') + (dow === 0 || dow === 6 ? ' weekend' : '') + (hol ? ' holiday' : '');
+    cell.innerHTML = `<div class="ocd-num">${Number(d.slice(8))}${hol ? `<span class="ocd-hol" title="${hol}">${hol}</span>` : ''}</div>`;
+    (events[d] || []).sort((a, b) => (a.kind === 'prazo' ? 0 : 1) - (b.kind === 'prazo' ? 0 : 1)).forEach(ev => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'ocd-chip ' + (ev.kind === 'pedido' ? 'k-pedido' : 'k-' + ev.info.status);
+      chip.textContent = (ev.kind === 'pedido' ? '📤 ' : '🏁 ') + ev.o.sala;
+      chip.title = (ev.kind === 'pedido' ? 'Pedido lançado' : 'Prazo de chegada') + ' — ' + ev.o.sala + ' · ' + orderStatusText(ev.info) + '\n' + (ev.o.items || []).map(i => (i.done ? '✓ ' : '• ') + i.text).join('\n');
+      chip.onclick = () => showOrderDetail(ev.o.id);
+      cell.appendChild(chip);
+    });
+    grid.appendChild(cell);
+  }
+  wrap.appendChild(grid);
+  contentEl.appendChild(wrap);
+}
+
+function renderOrdersHistory(state, contentEl, list){
+  const t = todayYmd();
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const filt = document.createElement('div');
+  filt.className = 'orders-hist-filters no-capture';
+  filt.innerHTML = `
+    <select id="orders-status" class="orders-select" aria-label="Filtrar por situação">
+      <option value="">Todas as situações</option>
+      <option value="aguardando"${ordersStatusFilter === 'aguardando' ? ' selected' : ''}>Aguardando (no prazo)</option>
+      <option value="atrasado"${ordersStatusFilter === 'atrasado' ? ' selected' : ''}>Atrasados</option>
+      <option value="entregue"${ordersStatusFilter === 'entregue' ? ' selected' : ''}>Entregues</option>
+      <option value="entregue-atraso"${ordersStatusFilter === 'entregue-atraso' ? ' selected' : ''}>Entregues com atraso</option>
+    </select>
+    <input type="search" id="orders-search" class="orders-select" placeholder="Buscar item (ex.: cimento)" value="${esc(ordersSearch)}" />`;
+  contentEl.appendChild(filt);
+  filt.querySelector('#orders-status').onchange = e => { ordersStatusFilter = e.target.value; render(); };
+  const s = filt.querySelector('#orders-search');
+  s.oninput = e => {
+    ordersSearch = e.target.value;
+    const pos = e.target.selectionStart;
+    render();
+    const again = document.getElementById('orders-search');
+    if (again){ again.focus(); try{ again.setSelectionRange(pos, pos); }catch(_){} }
+  };
+
+  const q = ordersSearch.trim().toLocaleLowerCase('pt-BR');
+  const rows = list.map(o => ({ o, i: orderInfo(state, o, t) }))
+    .filter(({ o, i }) => {
+      if (ordersStatusFilter === 'entregue-atraso' && !(i.status === 'entregue' && i.lateDays)) return false;
+      if (ordersStatusFilter && ordersStatusFilter !== 'entregue-atraso' && i.status !== ordersStatusFilter) return false;
+      if (q && !(o.items || []).some(it => it.text.toLocaleLowerCase('pt-BR').includes(q)) && !(o.note || '').toLocaleLowerCase('pt-BR').includes(q)) return false;
+      return true;
+    })
+    .sort((a, b) => b.o.date.localeCompare(a.o.date) || (b.o.createdAt || '').localeCompare(a.o.createdAt || ''));
+
+  if (!rows.length){
+    const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Nenhum pedido encontrado com esses filtros.';
+    contentEl.appendChild(e);
+    return;
+  }
+  const delivered = rows.filter(r => r.i.status === 'entregue');
+  const onTime = delivered.filter(r => !r.i.lateDays).length;
+  const stats = document.createElement('div');
+  stats.className = 'orders-hist-stats';
+  stats.textContent = `${rows.length} pedido${rows.length > 1 ? 's' : ''}` + (delivered.length ? ` · ${delivered.length} entregue${delivered.length > 1 ? 's' : ''}, ${Math.round(onTime / delivered.length * 100)}% no prazo` : '');
+  contentEl.appendChild(stats);
+
+  const table = document.createElement('div');
+  table.className = 'orders-table';
+  table.innerHTML = `<div class="ot-row ot-head"><div>Pedido</div><div>Sala</div><div>Itens</div><div>Prazo</div><div>Entregue</div><div>Situação</div></div>`;
+  rows.forEach(({ o, i }) => {
+    const r = document.createElement('button');
+    r.type = 'button';
+    r.className = 'ot-row st-' + i.status + (i.status === 'entregue' && i.lateDays ? ' late-delivered' : '');
+    const items = o.items || [];
+    const preview = items.slice(0, 3).map(x => x.text).join(' · ') + (items.length > 3 ? ` · +${items.length - 3}` : '');
+    r.innerHTML = `
+      <div>${dmDow(o.date)}</div>
+      <div class="ot-sala">${esc(o.sala)}</div>
+      <div class="ot-items"><b>${i.doneCount}/${items.length}</b> ${esc(preview)}</div>
+      <div>${dmDow(i.deadline)}</div>
+      <div>${o.deliveredAt ? dmDow(o.deliveredAt) : '—'}</div>
+      <div><span class="order-pill">${orderStatusText(i)}</span></div>`;
+    r.onclick = () => showOrderDetail(o.id);
+    table.appendChild(r);
+  });
+  contentEl.appendChild(table);
+}
+
+/* ---------- janelas ---------- */
+function showOrderDetail(id){
+  const o = getOrders(appState)[id];
+  if (!o) return;
+  openModal(`<h3>Pedido de material</h3><div id="order-detail"></div>
+    <div class="modal-actions"><button class="modal-btn modal-btn-cancel" id="order-detail-close">Fechar</button></div>`);
+  document.getElementById('order-detail').appendChild(renderOrderCard(appState, Object.assign({ id }, o), { showSala: true, inModal: true }));
+  document.getElementById('order-detail-close').onclick = closeModal;
+  // ações dentro do card salvam e re-renderizam a página; fecha a janela junto
+  document.querySelectorAll('#order-detail .order-actions button, #order-detail input').forEach(b => {
+    if (b.textContent.includes('Editar') || b.textContent.includes('cobrança')) return;
+    b.addEventListener(b.tagName === 'INPUT' ? 'change' : 'click', () => setTimeout(() => { if (getOrders(appState)[id]) showOrderDetail(id); else closeModal(); }, 0));
+  });
+}
+
+function showOrderModal(id, presetSala){
+  const editing = id ? getOrders(appState)[id] : null;
+  const activeSalas = Object.keys(appState.seed).filter(s => !appState.archived[s]);
+  const salas = Array.from(new Set(activeSalas.concat(editing ? [editing.sala] : []).concat(presetSala ? [presetSala] : []))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const sala0 = editing ? editing.sala : (presetSala || '');
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  openModal(`
+    <h3>${editing ? 'Editar pedido de material' : 'Novo pedido de material'}</h3>
+    <div class="modal-field">
+      <label for="order-sala">Sala</label>
+      <select id="order-sala" class="orders-select" style="width:100%;">
+        ${sala0 ? '' : '<option value="">Escolha a sala…</option>'}
+        ${salas.map(s => `<option value="${esc(s)}"${s === sala0 ? ' selected' : ''}>${esc(s)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="modal-field">
+      <label for="order-date">Data do pedido (quando o encarregado pediu)</label>
+      <input type="date" id="order-date" value="${editing ? editing.date : todayYmd()}" />
+      <div class="order-deadline" id="order-deadline"></div>
+    </div>
+    <div class="modal-field">
+      <label for="order-text">Itens — cole a mensagem do encarregado (cada linha vira um item)</label>
+      <textarea id="order-text" rows="9" class="copy-preview" placeholder="- 10 sacos de argamassa AC-III&#10;- 2 caixas de espaçador 2mm&#10;- 1 rolo de fita de papel">${editing ? esc((editing.items || []).map(i => i.text).join('\n')) : ''}</textarea>
+      <div class="modal-hint" id="order-count"></div>
+    </div>
+    <div class="modal-field">
+      <label for="order-note">Observação (opcional)</label>
+      <input type="text" id="order-note" placeholder="Ex.: fornecedor, nº do pedido de compra" value="${editing ? esc(editing.note || '') : ''}" />
+    </div>
+    <div class="modal-error" id="order-error"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" id="order-cancel">Cancelar</button>
+      <button class="modal-btn modal-btn-confirm" id="order-save">${editing ? 'Salvar alterações' : 'Lançar pedido'}</button>
+    </div>`);
+  const $ = i => document.getElementById(i);
+  let dateTouched = !!editing;
+  $('order-date').addEventListener('input', () => { dateTouched = true; upd(); });
+  const upd = () => {
+    const parsed = parseOrderText($('order-text').value);
+    // se a mensagem foi copiada do WhatsApp com a data, usa essa data (se você não mudou a data à mão)
+    if (parsed.detectedDate && !dateTouched && /^\d{4}-\d{2}-\d{2}$/.test(parsed.detectedDate)) $('order-date').value = parsed.detectedDate;
+    const d = $('order-date').value;
+    const dl = $('order-deadline');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)){
+      const deadline = orderDeadline(appState, d);
+      const hols = [];
+      for (let x = d; x <= deadline; x = addDaysYmd(x, 1)){ const h = holidayName(appState, x); if (h && dateOfYmd(x).getDay() % 6 !== 0) hols.push(dmOf(x) + ' ' + h); }
+      const late = todayYmd() > deadline && bizDaysAfter(appState, deadline, todayYmd()) >= 1;
+      dl.innerHTML = `🏁 Material na obra até <b>${dmDow(deadline)}</b> (${ORDER_BIZ_DAYS} dias úteis contando o dia do pedido)` +
+        (hols.length ? `<br><span class="hol-note">Feriado no período: ${hols.join(', ')}</span>` : '') +
+        (late && !editing ? `<br><span class="txt-late">Esse prazo já passou: o pedido entra como atrasado.</span>` : '');
+    } else dl.textContent = '';
+    const n = parsed.items.length;
+    $('order-count').textContent = n ? `${n} ite${n > 1 ? 'ns' : 'm'}: ${parsed.items.slice(0, 4).join(' · ')}${n > 4 ? ' · …' : ''}` : 'Nenhum item ainda.';
+  };
+  $('order-text').addEventListener('input', upd);
+  upd();
+  (sala0 ? $('order-text') : $('order-sala')).focus();
+  $('order-cancel').onclick = closeModal;
+  $('order-save').onclick = async () => {
+    const err = $('order-error');
+    const sala = $('order-sala').value;
+    const date = $('order-date').value;
+    const items = parseOrderText($('order-text').value).items;
+    const note = $('order-note').value.trim();
+    const fail = m => { err.textContent = m; err.classList.add('show'); };
+    if (!sala) return fail('Escolha a sala.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return fail('Informe a data do pedido.');
+    if (!items.length) return fail('Cole ou digite pelo menos um item.');
+    const btn = $('order-save');
+    btn.disabled = true; btn.textContent = 'Salvando...';
+    const ok = await saveOrdersChange(() => {
+      if (editing) updateOrder(appState, id, sala, date, items, note);
+      else addOrder(appState, sala, date, items, note);
+    });
+    if (ok) closeModal();
+    else { btn.disabled = false; btn.textContent = editing ? 'Salvar alterações' : 'Lançar pedido'; }
+  };
+}
+
+function showHolidaysModal(){
+  const h = getHolidays(appState);
+  const y = Number(todayYmd().slice(0, 4));
+  const draft = { extra: Object.assign({}, h.extra), off: Object.assign({}, h.off) };
+  openModal(`
+    <h3>Feriados (não contam como dia útil)</h3>
+    <div class="modal-hint">Desmarque um feriado se a obra trabalha nesse dia. Carnaval e Corpus Christi são ponto facultativo — desmarque se a equipe trabalha.</div>
+    <div id="hol-list" class="hol-list"></div>
+    <div class="modal-field" style="margin-top:12px;">
+      <label>Adicionar feriado local (municipal/estadual)</label>
+      <div class="hol-add">
+        <input type="date" id="hol-date" />
+        <input type="text" id="hol-name" placeholder="Nome (ex.: Aniversário da cidade)" />
+        <button type="button" class="order-btn" id="hol-add">Adicionar</button>
+      </div>
+    </div>
+    <div class="modal-error" id="hol-error"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" id="hol-cancel">Cancelar</button>
+      <button class="modal-btn modal-btn-confirm" id="hol-save">Salvar</button>
+    </div>`);
+  const draw = () => {
+    const listEl = document.getElementById('hol-list');
+    let html = '';
+    [y, y + 1].forEach(yy => {
+      const nat = nationalHolidays(yy);
+      const days = Object.keys(nat).concat(Object.keys(draft.extra).filter(d => d.startsWith(yy + '-'))).filter((d, i, a) => a.indexOf(d) === i).sort();
+      html += `<div class="hol-year">${yy}</div>`;
+      days.forEach(d => {
+        const isExtra = !!draft.extra[d];
+        const name = isExtra ? draft.extra[d] : nat[d];
+        const wk = dateOfYmd(d).getDay() % 6 === 0;
+        html += `<label class="hol-item${wk ? ' wk' : ''}">
+          ${isExtra ? `<button type="button" class="order-btn danger" data-rm="${d}" title="Remover">✕</button>` : `<input type="checkbox" data-nat="${d}" ${draft.off[d] ? '' : 'checked'} />`}
+          <span class="hol-d">${dmDow(d)}</span><span>${name}${isExtra ? ' <i>(local)</i>' : ''}${wk ? ' <i>(fim de semana)</i>' : ''}</span></label>`;
+      });
+    });
+    listEl.innerHTML = html;
+    listEl.querySelectorAll('[data-nat]').forEach(c => c.onchange = () => { if (c.checked) delete draft.off[c.dataset.nat]; else draft.off[c.dataset.nat] = true; });
+    listEl.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { delete draft.extra[b.dataset.rm]; draw(); });
+  };
+  draw();
+  document.getElementById('hol-add').onclick = () => {
+    const d = document.getElementById('hol-date').value;
+    const n = document.getElementById('hol-name').value.trim() || 'Feriado local';
+    const err = document.getElementById('hol-error');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)){ err.textContent = 'Escolha a data do feriado.'; err.classList.add('show'); return; }
+    err.classList.remove('show');
+    draft.extra[d] = n;
+    document.getElementById('hol-date').value = ''; document.getElementById('hol-name').value = '';
+    draw();
+  };
+  document.getElementById('hol-cancel').onclick = closeModal;
+  document.getElementById('hol-save').onclick = async () => {
+    const ok = await saveOrdersChange(() => { appState.holidays = draft; });
+    if (ok) closeModal();
+  };
+}
+
 function renderContent(state){
   const contentEl = document.getElementById('content');
   contentEl.innerHTML = '';
@@ -3610,6 +4510,11 @@ function renderContent(state){
 
   if (activeSection === 'compras'){
     renderEmployeeDetail(state, 'Compras');
+    return;
+  }
+
+  if (activeSection === 'pedidos'){
+    renderOrdersSection(state);
     return;
   }
 
@@ -3838,8 +4743,10 @@ function showImageOptionsModal(){
   const cardsLabel = activeSection === 'prestadores' || activeSection === 'compras' ? 'Salas' : 'Equipes';
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const has = sel => !!document.querySelector(sel);
+  const hasTitle = !!document.querySelector('#content .employee-name');
   openModal(`
     <h3>Baixar imagem</h3>
+    ${hasTitle ? periodPickerHtml('img-') : ''}
     <div class="img-opts-group">
       <label>Modelos rápidos</label>
       <div class="img-presets">
@@ -3889,6 +4796,7 @@ function showImageOptionsModal(){
     };
   });
   syncCards(); markPreset();
+  const picker = hasTitle ? mountPeriodPicker('img-') : null;
   document.getElementById('img-cancel').onclick = closeModal;
   document.getElementById('img-confirm').onclick = async () => {
     // guarda também as opções que não existem nesta tela (mantém a escolha anterior delas)
@@ -3898,7 +4806,7 @@ function showImageOptionsModal(){
     const skip = [...document.querySelectorAll('#img-cards input')].filter(i => !i.checked).map(i => cards[Number(i.dataset.card)]);
     const btn = document.getElementById('img-confirm');
     btn.textContent = 'Gerando...'; btn.disabled = true;
-    const ok = await generateImage(chosen, skip);
+    const ok = await generateImage(chosen, skip, picker ? imageWeekLabel(picker.get()) : '');
     if (ok) closeModal();
     else {
       btn.textContent = 'Gerar imagem'; btn.disabled = false;
@@ -3954,8 +4862,9 @@ function packBoardsForExport(){
   return () => undo.forEach(fn => fn());
 }
 
-async function generateImage(opts, skipCards){
+async function generateImage(opts, skipCards, weekLabel){
   let unpack = null;
+  let weekEl = null;
   const overlay = document.getElementById('modal-overlay');
   const bodyClasses = ['exporting'].concat(Object.keys(IMG_BODY_CLASSES).filter(k => opts[k]).map(k => IMG_BODY_CLASSES[k]));
   // cards desmarcados saem da imagem — e as atividades deles saem também do calendário semanal
@@ -3989,6 +4898,15 @@ async function generateImage(opts, skipCards){
     // as opções são aplicadas na página por um instante, para o tamanho da imagem já sair certo
     document.body.classList.add(...bodyClasses);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // semana ao lado do nome da sala/prestador
+    const titleEl = weekLabel && document.querySelector('#content .employee-name');
+    if (titleEl){
+      weekEl = document.createElement('span');
+      weekEl.className = 'exp-week';
+      weekEl.textContent = '- ' + weekLabel;
+      const renameBtn = titleEl.querySelector('.rename-btn');
+      titleEl.insertBefore(weekEl, renameBtn || null);
+    }
     unpack = packBoardsForExport();
     await new Promise(r => requestAnimationFrame(r));
     const canvas = await html2canvas(target, {
@@ -4051,6 +4969,7 @@ async function generateImage(opts, skipCards){
   }finally{
     document.body.classList.remove(...bodyClasses);
     if (unpack) unpack();
+    if (weekEl) weekEl.remove();
     hidden.forEach(el => el.classList.remove('exp-skip'));
     temps.forEach(el => el.remove());
     overlay.style.visibility = '';
@@ -4200,13 +5119,15 @@ function showDeleteSalaModal(sala){
   const teams = (appState.seed[sala] && Object.keys(appState.seed[sala])) || [];
   const nTasks = teams.reduce((n, t) => n + (appState.seed[sala][t] || []).length, 0);
   const nDocs = getProjectDocs(appState, sala).length;
-  const needType = nTasks > 0;
+  const nOrders = orderList(appState).filter(o => o.sala === sala).length;
+  const needType = nTasks > 0 || nOrders > 0;
   openModal(`
     <h3>Apagar sala</h3>
     <p style="margin:4px 0 10px;font-size:13.5px;line-height:1.5;color:var(--text);">
       ${nTasks
         ? `A sala <b>${escAttr(sala)}</b> tem <b>${nTasks} atividade${nTasks > 1 ? 's' : ''}</b>${nDocs ? ` e <b>${nDocs} projeto${nDocs > 1 ? 's' : ''}</b>` : ''} em ${teams.length} equipe${teams.length > 1 ? 's' : ''}. Tudo isso será apagado, inclusive progresso, datas e subitens.`
         : `A sala <b>${escAttr(sala)}</b> está vazia${nDocs ? ` (só tem ${nDocs} projeto${nDocs > 1 ? 's' : ''} cadastrado${nDocs > 1 ? 's' : ''})` : ''}.`}
+      ${nOrders ? `<br>Os <b>${nOrders} pedido${nOrders > 1 ? 's' : ''} de material</b> desta sala também serão apagados.` : ''}
     </p>
     ${needType ? `
     <div class="modal-field">
@@ -4322,7 +5243,7 @@ function showRenameTeamModal(team, sala){
 /** Desfaz uma renomeação que não conseguiu ser salva (volta tudo ao estado anterior). */
 function restoreFromSnapshot(state, snapshot){
   const p = JSON.parse(snapshot);
-  ['customSeed', 'customSalas', 'archived', 'projectDocs', 'projectLinks', 'teamOrder', 'baseTemplate'].concat(TASK_KEYED_MAPS)
+  ['customSeed', 'customSalas', 'archived', 'projectDocs', 'projectLinks', 'teamOrder', 'baseTemplate', 'orders', 'holidays'].concat(TASK_KEYED_MAPS)
     .forEach(k => { state[k] = p[k] !== undefined ? p[k] : (k === 'baseTemplate' ? [] : {}); });
   state.seed = mergeSeed(BASE_SEED, state.customSeed, state.hiddenTasks, state.customSalas);
 }
