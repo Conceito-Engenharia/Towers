@@ -454,7 +454,7 @@
   .orders-summary{display:flex;gap:8px;flex-wrap:wrap;}
   .sum-chip{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--text);font-family:inherit;}
   .sum-chip b{font-size:15px;margin-right:3px;}
-  .sum-chip.st-atrasado b{color:#C0392B;} .sum-chip.st-aguardando b{color:#2563EB;} .sum-chip.st-entregue b{color:#15803D;}
+  .sum-chip.st-atrasado b{color:#C0392B;} .sum-chip.st-aguardando b{color:#2563EB;} .sum-chip.st-entregue b{color:#15803D;} .sum-chip.st-limite b{color:#CA8A04;}
   .sum-chip:hover{border-color:var(--accent);}
   .orders-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
   .orders-views{display:inline-flex;}
@@ -476,13 +476,16 @@
   .order-card{border:1px solid var(--border);border-left:4px solid #2563EB;border-radius:10px;padding:10px 12px;background:var(--card);}
   .order-card.st-atrasado{border-left-color:#C0392B;background:rgba(192,57,43,0.05);}
   .order-card.st-entregue{border-left-color:#15803D;}
-  .order-card.st-entregue.late-delivered{border-left-color:#B7791F;}
+  .order-card.st-limite{border-left-color:#EAB308;background:rgba(234,179,8,0.09);}
+  .order-card.st-entregue.late-delivered{border-left-color:#EA580C;}
   .order-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--text-secondary);}
   .order-top b{color:var(--text);font-weight:600;}
   .order-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(37,99,235,0.12);color:#2563EB;white-space:nowrap;}
   .st-atrasado .order-pill{background:rgba(192,57,43,0.13);color:#C0392B;}
   .st-entregue .order-pill{background:rgba(21,128,61,0.13);color:#15803D;}
-  .st-entregue.late-delivered .order-pill{background:rgba(183,121,31,0.15);color:#B7791F;}
+  .st-limite .order-pill{background:rgba(234,179,8,0.25);color:#854D0E;}
+  body.theme-dark .st-limite .order-pill{color:#FDE047;}
+  .st-entregue.late-delivered .order-pill{background:rgba(234,88,12,0.14);color:#C2410C;}
   .order-sala{font-weight:700;color:var(--text);}
   .order-items{list-style:none;margin:8px 0 0;padding:0;}
   .order-items li{font-size:13.5px;color:var(--text);padding:2px 0;}
@@ -504,7 +507,7 @@
   .orders-cal-head h3{margin:0 6px;font-size:16px;color:var(--text);min-width:170px;text-align:center;}
   .orders-cal-legend{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto;font-size:11.5px;color:var(--text-secondary);}
   .orders-cal-legend .lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;}
-  .lg-pedido{background:#64748B;} .lg-aguardando{background:#2563EB;} .lg-atrasado{background:#C0392B;} .lg-entregue{background:#15803D;}
+  .lg-pedido{background:#64748B;} .lg-aguardando{background:#2563EB;} .lg-limite{background:#EAB308;} .lg-atrasado{background:#C0392B;} .lg-entregue{background:#15803D;}
   .orders-cal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,0.6fr));gap:4px;}
   .orders-cal-dow{font-size:11.5px;font-weight:700;color:var(--text-secondary);text-align:center;padding:4px 0;}
   .orders-cal-day{min-height:92px;border:1px solid var(--border);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:3px;background:var(--card);min-width:0;}
@@ -516,6 +519,8 @@
   .ocd-chip{display:block;width:100%;text-align:left;border:none;border-radius:5px;padding:2px 5px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit;}
   .ocd-chip.k-pedido{background:rgba(100,116,139,0.14);color:#475569;}
   .ocd-chip.k-aguardando{background:rgba(37,99,235,0.14);color:#1D4ED8;}
+  .ocd-chip.k-limite{background:rgba(234,179,8,0.28);color:#854D0E;}
+  body.theme-dark .ocd-chip.k-limite{color:#FDE047;}
   .ocd-chip.k-atrasado{background:rgba(192,57,43,0.15);color:#B42318;}
   .ocd-chip.k-entregue{background:rgba(21,128,61,0.14);color:#15803D;}
   body.theme-dark .ocd-chip.k-pedido{color:#CBD5E1;} body.theme-dark .ocd-chip.k-aguardando{color:#93C5FD;}
@@ -530,6 +535,24 @@
   .ot-sala{font-weight:600;}
   .ot-items{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-secondary);}
   .ot-items b{color:var(--text);margin-right:4px;}
+  .att-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;}
+  .att-chip{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;background:var(--card);overflow:hidden;}
+  .att-chip.t-comprovante{border-color:rgba(21,128,61,0.45);} .att-chip.t-nota{border-color:rgba(37,99,235,0.45);}
+  .att-open{border:none;background:transparent;color:var(--text);font-size:12px;font-weight:600;padding:3px 9px;cursor:pointer;font-family:inherit;}
+  .att-open:hover{color:var(--accent);text-decoration:underline;}
+  .att-rm{border:none;border-left:1px solid var(--border);background:transparent;color:var(--text-secondary);font-size:11px;padding:3px 7px;cursor:pointer;}
+  .att-rm:hover{color:#C0392B;}
+  .att-add{font-size:11.5px;padding:3px 9px;}
+  .purchase-stages + .att-row{margin-top:6px;}
+  .att-target{font-size:13px;color:var(--text);background:var(--card-alt);border-radius:8px;padding:8px 10px;margin-bottom:12px;line-height:1.45;}
+  .att-target span{color:var(--text-secondary);font-size:12px;}
+  .att-hint{font-weight:400;color:var(--text-secondary);}
+  .att-picked{font-size:12px;color:var(--text);margin-top:6px;}
+  .att-preview{min-height:120px;max-height:65vh;overflow:auto;display:flex;align-items:center;justify-content:center;background:var(--card-alt);border-radius:8px;font-size:13px;color:var(--text-secondary);}
+  .att-preview img{max-width:100%;max-height:63vh;display:block;}
+  .att-preview iframe{width:100%;height:63vh;border:none;background:#fff;}
+  a.att-link{text-decoration:none;display:inline-flex;align-items:center;}
+  .zip-summary{font-size:13.5px;color:var(--text);background:var(--card-alt);border-radius:8px;padding:10px 12px;margin:4px 0 8px;line-height:1.5;}
   .hol-list{max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:8px;padding:6px 10px;margin-top:8px;}
   .hol-year{font-weight:700;font-size:12px;color:var(--text-secondary);margin:8px 0 4px;}
   .hol-item{display:flex;gap:8px;align-items:center;font-size:13px;padding:3px 0;color:var(--text);}
@@ -873,7 +896,7 @@ const STORAGE_KEY = 'checklist:conceito-engenharia';
 // Muda a cada vez que a estrutura da página é atualizada. Na primeira vez que
 // uma versão nova abre, o app guarda uma cópia de segurança dos dados ANTES
 // de mexer em qualquer coisa.
-const APP_VERSION = '2026-12-02-a';
+const APP_VERSION = '2026-12-03-c';
 
 // dados originais levantados (sala -> funcionario -> [tarefas])
 const BASE_SEED = {};
@@ -1159,7 +1182,57 @@ async function loadStoredPayload(){
     try{
       const snap = await withTimeout(fbDb.ref('state/' + STORAGE_KEY).once('value'), 12000, 'Firebase: ler');
       const raw = snap.val() || {};
-      return {
+      fbLastSynced = fbCanon(raw) || {};
+      return decodeFirebaseRaw(raw);
+    }catch(e){
+      console.error('Falha ao ler do Firebase', e);
+      updateDiag({ lastError: 'leitura: ' + (e && e.message || String(e)) });
+      return {};
+    }
+  }
+  return loadStoredPayloadFallback();
+}
+
+/* ---------- sincronização com o Firebase ----------
+ * O checklist e o link do administrativo gravam no mesmo lugar. Para um não
+ * apagar o que o outro acabou de salvar:
+ *  1) cada gravação envia só o que mudou (comparando com o que está no Firebase);
+ *  2) a página escuta o Firebase ao vivo e se atualiza quando o outro link
+ *     (ou outro aparelho) grava alguma coisa.
+ */
+let fbLastSynced = null;   // cópia (canônica) do que está no Firebase
+let fbLiveStarted = false;
+/** Forma canônica: sem null/undefined e sem objetos/listas vazios (como o Firebase guarda). */
+function fbCanon(v){
+  if (v === null || v === undefined) return undefined;
+  if (Array.isArray(v)){
+    const arr = v.map(fbCanon);
+    if (!arr.some(x => x !== undefined)) return undefined;
+    // o Firebase não guarda "buracos": lista com item vazio vira objeto; mantemos a lista
+    return arr.map(x => x === undefined ? null : x);
+  }
+  if (typeof v === 'object'){
+    const out = {};
+    Object.keys(v).sort().forEach(k => { const c = fbCanon(v[k]); if (c !== undefined) out[k] = c; });
+    return Object.keys(out).length ? out : undefined;
+  }
+  return v;
+}
+function fbSame(a, b){ return JSON.stringify(fbCanon(a)) === JSON.stringify(fbCanon(b)); }
+/** Lista de caminhos que mudaram (até 3 níveis: campo/chave/subchave). */
+function fbDiff(oldV, newV, path, depth, out){
+  const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+  if (depth >= 3 || !isObj(oldV) || !isObj(newV)){
+    if (!fbSame(oldV, newV)){ const c = fbCanon(newV); out[path] = c === undefined ? null : c; }
+    return out;
+  }
+  const keys = new Set(Object.keys(oldV).concat(Object.keys(newV)));
+  keys.forEach(k => fbDiff(oldV[k], newV[k], path ? path + '/' + k : k, depth + 1, out));
+  return out;
+}
+function decodeFirebaseRaw(raw){
+  raw = raw || {};
+  return {
         done: decodeKeyedMapFromFirebase(raw.done),
         schedule: decodeScheduleFromFirebase(raw.schedule),
         hiddenTasks: decodeKeyedMapFromFirebase(raw.hiddenTasks),
@@ -1180,14 +1253,47 @@ async function loadStoredPayload(){
         subitems: decodeKeyedMapFromFirebase(raw.subitems),
         customSalas: decodeKeyedMapFromFirebase(raw.customSalas),
         projectLinks: decodeKeyedMapFromFirebase(raw.projectLinks),
+        orders: raw.orders,
+        holidays: raw.holidays,
+        attachments: raw.attachments,
         lastUpdated: raw.lastUpdated
-      };
-    }catch(e){
-      console.error('Falha ao ler do Firebase', e);
-      updateDiag({ lastError: 'leitura: ' + (e && e.message || String(e)) });
-      return {};
+  };
+}
+
+/** Começa a escutar o Firebase: quando outro link/aparelho grava, a página se atualiza sozinha. */
+function startLiveSync(){
+  const fbDb = getFirebaseDb();
+  if (!fbDb || fbLiveStarted || !appState) return;
+  fbLiveStarted = true;
+  fbDb.ref('state/' + STORAGE_KEY).on('value', async snap => {
+    const raw = snap.val() || {};
+    if (fbLastSynced && fbSame(raw, fbLastSynced)) return; // nada novo (ou é a nossa própria gravação)
+    fbLastSynced = fbCanon(raw) || {};
+    try{
+      const fresh = await loadState(decodeFirebaseRaw(raw), true);
+      // troca o conteúdo mantendo o mesmo objeto (as telas abertas continuam apontando para ele)
+      Object.keys(appState).forEach(k => { delete appState[k]; });
+      Object.assign(appState, fresh);
+      updateDiag({ lastAction: 'atualizado por outro acesso em ' + new Date().toLocaleTimeString('pt-BR') });
+      scheduleLiveRender();
+    }catch(e){ console.warn('Falha ao aplicar atualização remota', e); }
+  });
+}
+let liveRenderPending = false;
+function scheduleLiveRender(){
+  const a = document.activeElement;
+  const typing = a && a.closest && a.closest('#content') && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.type !== 'range';
+  if (typing){
+    if (!liveRenderPending){
+      liveRenderPending = true;
+      a.addEventListener('blur', () => { liveRenderPending = false; render(); }, { once: true });
     }
+    return;
   }
+  render();
+}
+
+async function loadStoredPayloadFallback(){
 
   if (hasAppsScriptBackend()){
     updateDiag({ backend: 'Google Apps Script' });
@@ -1251,11 +1357,29 @@ async function writeStoredPayload(payload){
       subitems: encodeKeyedMapForFirebase(payload.subitems),
       customSalas: encodeKeyedMapForFirebase(payload.customSalas),
       projectLinks: encodeKeyedMapForFirebase(payload.projectLinks),
+      orders: payload.orders,
+      holidays: payload.holidays,
+      attachments: payload.attachments,
       lastUpdated: payload.lastUpdated
     };
     // o Firebase recusa valores "undefined" — descarta campos ausentes (ex.: backup antigo sem alguns campos)
-    const cleanFbPayload = JSON.parse(JSON.stringify(fbPayload));
-    await withTimeout(fbDb.ref('state/' + STORAGE_KEY).set(cleanFbPayload), 12000, 'Firebase: salvar');
+    const cleanFbPayload = fbCanon(JSON.parse(JSON.stringify(fbPayload))) || {};
+    const ref = fbDb.ref('state/' + STORAGE_KEY);
+    if (!fbLastSynced){
+      // a leitura inicial falhou: gravar agora poderia apagar o que está salvo
+      throw new Error('Não foi possível ler os dados salvos. Recarregue a página antes de alterar.');
+    }
+    // envia só o que mudou — o que outro link gravou e não foi mexido aqui fica intacto
+    const updates = fbDiff(fbLastSynced, cleanFbPayload, '', 0, {});
+    if (!Object.keys(updates).length) return;
+    const before = fbLastSynced;
+    fbLastSynced = cleanFbPayload;
+    try{
+      await withTimeout(ref.update(updates), 12000, 'Firebase: salvar');
+    }catch(e){
+      fbLastSynced = before;
+      throw e;
+    }
     return;
   }
 
@@ -1327,12 +1451,13 @@ function buildPayload(state){
     projectLinks: state.projectLinks,
     orders: state.orders || {},
     holidays: state.holidays || { extra: {}, off: {} },
+    attachments: state.attachments || {},
     appVersion: APP_VERSION,
     lastUpdated: state.lastUpdated
   };
 }
 
-async function loadState(){
+async function loadState(injectedParsed, fromLiveSync){
   let storedDone = {};
   let storedSchedule = {};
   let storedCustomSeed = {};
@@ -1356,10 +1481,11 @@ async function loadState(){
   let storedSubitems = {};
   let storedOrders = {};
   let storedHolidays = { extra: {}, off: {} };
+  let storedAttachments = {};
   let lastUpdated = null;
 
   try{
-    const parsed = await loadStoredPayload();
+    const parsed = injectedParsed !== undefined ? injectedParsed : await loadStoredPayload();
     if (parsed && parsed.done) storedDone = parsed.done;
     if (parsed && parsed.schedule) storedSchedule = parsed.schedule;
     // customSeed/archived/hiddenTasks/purchaseStatus/customSalas/projectLinks/
@@ -1397,6 +1523,7 @@ async function loadState(){
     if (parsed && parsed.lastUpdated) lastUpdated = parsed.lastUpdated;
     if (parsed && parsed.orders) storedOrders = normalizeOrders(JSON.parse(JSON.stringify(parsed.orders)));
     if (parsed && parsed.holidays) storedHolidays = normalizeHolidays(JSON.parse(JSON.stringify(parsed.holidays)));
+    if (parsed && parsed.attachments) storedAttachments = normalizeAttachments(JSON.parse(JSON.stringify(parsed.attachments)));
   }catch(e){
     // ainda não existe nada salvo para esta obra, segue com storedDone vazio
   }
@@ -1422,7 +1549,7 @@ async function loadState(){
 
   // cópia de segurança ANTES de reescrever qualquer coisa: uma por dia e uma
   // na primeira abertura de cada versão nova da página.
-  if (hadStoredData){
+  if (hadStoredData && !fromLiveSync){
     await fbBackupOnce(todayLabel());
     if (storedAppVersion !== APP_VERSION) await fbBackupOnce('antes_da_versao_' + APP_VERSION + '_' + Date.now());
   }
@@ -1462,10 +1589,10 @@ async function loadState(){
     materialDependency: storedMaterialDependency,
     priority: storedPriority, teamOrder: storedTeamOrder, future: storedFuture, progress: storedProgress, dates: storedDates, baseTemplate: storedBaseTemplate, projectDocs: storedProjectDocs, subitems: storedSubitems,
     orphanDone, orphanSchedule,
-    orders: storedOrders, holidays: storedHolidays,
+    orders: storedOrders, holidays: storedHolidays, attachments: storedAttachments,
     done, schedule, lastUpdated
   };
-  await saveState(state, false);
+  if (!fromLiveSync) await saveState(state, false);
   return state;
 }
 function employeesFromSeed(seed){
@@ -1912,6 +2039,7 @@ function renameSala(state, oldName, newName){
   ['customSeed', 'customSalas', 'archived', 'projectDocs', 'projectLinks', 'teamOrder'].forEach(m => moveSalaKey(state[m], oldName, name));
   remapTaskKeys(state, p => p.sala === oldName ? { func: p.func, sala: name, text: p.text } : null);
   Object.values(state.orders || {}).forEach(o => { if (o.sala === oldName) o.sala = name; });
+  renameAttachmentsSala(state, oldName, name);
   state.seed = mergeSeed(BASE_SEED, state.customSeed, state.hiddenTasks, state.customSalas);
   return null;
 }
@@ -1967,6 +2095,7 @@ function deleteSala(state, sala){
     Object.keys(src).forEach(k => { if (parseKey(k).sala === sala) delete src[k]; });
   });
   Object.keys(state.orders || {}).forEach(id => { if (state.orders[id].sala === sala) delete state.orders[id]; });
+  dropAttachmentsOfSala(state, sala);
   state.seed = mergeSeed(BASE_SEED, state.customSeed, state.hiddenTasks, state.customSalas);
   return true;
 }
@@ -2250,6 +2379,7 @@ function editTask(state, sala, oldFunc, oldText, newFunc, newText, days, needsMa
       state.purchaseStatus[newKey] = state.purchaseStatus[oldKey];
       delete state.purchaseStatus[oldKey];
     }
+    moveAttachmentRefs(state, oldKey, newKey);
     if (effectiveFunc !== 'Compras'){
       delete state.purchaseStatus[newKey];
     }
@@ -2309,6 +2439,7 @@ function deleteTask(state, sala, func, text){
   delete state.done[key];
   delete state.schedule[key];
   if (state.purchaseStatus) delete state.purchaseStatus[key];
+  dropAttachmentsFor(state, 'compra', key);
   setDependsOnMaterial(state, key, false);
   setPriority(state, key, false);
   if (state.future) delete state.future[key];
@@ -2326,6 +2457,7 @@ async function saveState(state, updateStamp = true){
     await writeStoredPayload(payload);
     renderFooter(state);
     updateDiag({ lastAction: 'gravação OK em ' + new Date().toLocaleTimeString('pt-BR'), lastError: '' });
+    if (typeof flushBlobDeletes === 'function') flushBlobDeletes();
     return true;
   }catch(e){
     console.error('Falha ao salvar checklist', e);
@@ -2575,6 +2707,7 @@ function renderTaskItem(state, func, sala, text, opts){
 
   if (isCompra){
     const stagesEl = li.querySelector('.purchase-stages');
+    stagesEl.after(renderAttachmentsRow(state, 'compra', key, sala, text));
     const status = getPurchaseStatus(state, key);
     PURCHASE_STAGES.forEach(({ code, label }) => {
       const btn = document.createElement('button');
@@ -3069,6 +3202,7 @@ function renderCompletedList(state, title, filterFn, contextLabelFn){
     `;
     if (isCompra){
       const stagesEl = li.querySelector('.purchase-stages');
+      stagesEl.after(renderAttachmentsRow(state, 'compra', key, parseKey(key).sala, parseKey(key).text));
       const status = getPurchaseStatus(state, key);
       PURCHASE_STAGES.forEach(({ code, label }) => {
         const btn = document.createElement('button');
@@ -3719,13 +3853,17 @@ function renderBaseEditor(state){
  *
  * state.orders[id] = { sala, date (aaaa-mm-dd), items: [{text, done}],
  *                      deliveredAt (aaaa-mm-dd ou null), note, createdAt }
- * O status não é guardado: sai das datas (entregue / atrasado / aguardando).
+ * O status não é guardado: sai das datas — Solicitado (azul) → Dia limite de entrega
+ * (amarelo, no último dia do prazo) → Atrasado (vermelho, a partir do dia útil seguinte) / Entregue (verde).
  * state.holidays = { extra: { 'aaaa-mm-dd': 'nome' }, off: { 'aaaa-mm-dd': true } }
  * ===================================================================== */
 const ORDER_BIZ_DAYS = 5;
+// no link do administrativo estas duas ficam desligadas
+var ORDERS_CAN_DELETE = typeof ORDERS_CAN_DELETE === 'boolean' ? ORDERS_CAN_DELETE : true;
+var ORDERS_CAN_EDIT_HOLIDAYS = typeof ORDERS_CAN_EDIT_HOLIDAYS === 'boolean' ? ORDERS_CAN_EDIT_HOLIDAYS : true;
 let ordersView = 'obra';        // 'obra' | 'calendario' | 'historico'
 let ordersSalaFilter = '';      // '' = todas as salas
-let ordersStatusFilter = '';    // '' | 'aguardando' | 'atrasado' | 'entregue' | 'entregue-atraso'
+let ordersStatusFilter = '';    // '' | 'aguardando' | 'limite' | 'atrasado' | 'entregue' | 'entregue-atraso'
 let ordersSearch = '';
 let ordersCalMonth = null;      // 'aaaa-mm'
 const openDeliveredGroups = new Set();
@@ -3833,6 +3971,10 @@ function orderInfo(state, order, today){
   if (lateDays >= 1){
     return { status: 'atrasado', deadline, lateDays, doneCount, total: items.length, label: 'Atrasado' };
   }
+  // no último dia do prazo (e no fim de semana logo depois, antes de virar atraso): amarelo
+  if (today >= deadline){
+    return { status: 'limite', deadline, lateDays: 0, doneCount, total: items.length, label: today === deadline ? 'Dia limite de entrega' : 'Prazo encerrado' };
+  }
   return { status: 'aguardando', deadline, lateDays: 0, doneCount, total: items.length, label: 'Solicitado' };
 }
 /**
@@ -3898,7 +4040,14 @@ function setOrderDelivered(state, id, delivered, when){
   (o.items || []).forEach(i => { i.done = !!delivered; });
   o.deliveredAt = delivered ? (when || todayYmd()) : null;
 }
-function deleteOrder(state, id){ delete getOrders(state)[id]; }
+function orderLabel(order){
+  const items = order.items || [];
+  return `Pedido ${dmOf(order.date)} - ${items.length ? items[0].text : 'material'}${items.length > 1 ? ` e +${items.length - 1}` : ''}`;
+}
+function deleteOrder(state, id){
+  delete getOrders(state)[id];
+  if (typeof dropAttachmentsFor === 'function') dropAttachmentsFor(state, 'pedido', id);
+}
 function normalizeOrders(raw){
   const out = {};
   if (!raw || typeof raw !== 'object') return out;
@@ -3979,7 +4128,9 @@ function renderOrderCard(state, order, opts){
     </div>
     <ul class="order-items"></ul>
     ${order.note ? `<div class="order-note">Obs.: ${esc(order.note)}</div>` : ''}
+    <div class="order-att"></div>
     <div class="order-actions no-capture"></div>`;
+  el.querySelector('.order-att').appendChild(renderAttachmentsRow(state, 'pedido', order.id, order.sala, orderLabel(order)));
   const ul = el.querySelector('.order-items');
   (order.items || []).forEach((it, idx) => {
     const li = document.createElement('li');
@@ -4013,7 +4164,7 @@ function renderOrderCard(state, order, opts){
     }, 'Texto para cobrar no WhatsApp');
   }
   mk('✎ Editar', '', () => showOrderModal(order.id));
-  mk('🗑', 'danger', () => {
+  if (ORDERS_CAN_DELETE) mk('🗑', 'danger', () => {
     if (!confirm('Apagar este pedido de ' + dmOf(order.date) + ' (' + order.sala + ')?')) return;
     if (opts.inModal) closeModal();
     saveOrdersChange(() => deleteOrder(state, order.id));
@@ -4023,7 +4174,7 @@ function renderOrderCard(state, order, opts){
 
 function sortOpenOrders(state, list){
   const t = todayYmd();
-  const rank = { atrasado: 0, aguardando: 1, entregue: 2 };
+  const rank = { atrasado: 0, limite: 1, aguardando: 2, entregue: 3 };
   return list.map(o => ({ o, i: orderInfo(state, o, t) }))
     .sort((a, b) => rank[a.i.status] - rank[b.i.status] || a.i.deadline.localeCompare(b.i.deadline) || a.o.date.localeCompare(b.o.date))
     .map(x => x.o);
@@ -4067,6 +4218,7 @@ function renderOrdersSection(state){
   const infos = all.map(o => orderInfo(state, o, t));
   const nLate = infos.filter(i => i.status === 'atrasado').length;
   const nWait = infos.filter(i => i.status === 'aguardando').length;
+  const nLimit = infos.filter(i => i.status === 'limite').length;
   const monthKey = t.slice(0, 7);
   const nDelivMonth = all.filter(o => o.deliveredAt && o.deliveredAt.slice(0, 7) === monthKey).length;
 
@@ -4086,7 +4238,8 @@ function renderOrdersSection(state){
   bar.innerHTML = `
     <div class="orders-summary">
       <button type="button" class="sum-chip st-atrasado" data-st="atrasado"><b>${nLate}</b> atrasado${nLate === 1 ? '' : 's'}</button>
-      <button type="button" class="sum-chip st-aguardando" data-st="aguardando"><b>${nWait}</b> aguardando</button>
+      <button type="button" class="sum-chip st-limite" data-st="limite"><b>${nLimit}</b> no dia limite</button>
+      <button type="button" class="sum-chip st-aguardando" data-st="aguardando"><b>${nWait}</b> solicitado${nWait === 1 ? '' : 's'}</button>
       <button type="button" class="sum-chip st-entregue" data-st="entregue"><b>${nDelivMonth}</b> entregue${nDelivMonth === 1 ? '' : 's'} no mês</button>
     </div>
     <div class="orders-controls">
@@ -4099,14 +4252,16 @@ function renderOrdersSection(state){
         <option value="">Todas as salas</option>
         ${salaOpts.map(s => `<option value="${esc(s)}"${s === ordersSalaFilter ? ' selected' : ''}>${esc(s)}</option>`).join('')}
       </select>
-      <button type="button" class="archive-btn" id="orders-holidays">📅 Feriados</button>
+      <button type="button" class="archive-btn" id="orders-zip" title="Baixar num ZIP todos os comprovantes e notas de um mês">🗂 Baixar notas do mês</button>
+      ${ORDERS_CAN_EDIT_HOLIDAYS ? '<button type="button" class="archive-btn" id="orders-holidays">📅 Feriados</button>' : ''}
       <button type="button" class="add-task-btn" id="orders-new">+ Novo pedido</button>
     </div>`;
   contentEl.appendChild(bar);
   bar.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { ordersView = b.dataset.view; render(); });
   bar.querySelector('#orders-sala').onchange = e => { ordersSalaFilter = e.target.value; render(); };
   bar.querySelector('#orders-new').onclick = () => showOrderModal(null, ordersSalaFilter || null);
-  bar.querySelector('#orders-holidays').onclick = showHolidaysModal;
+  if (bar.querySelector('#orders-holidays')) bar.querySelector('#orders-holidays').onclick = showHolidaysModal;
+  bar.querySelector('#orders-zip').onclick = () => showMonthZipModal(ordersSalaFilter || '');
   bar.querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
     ordersView = 'historico';
     ordersStatusFilter = b.dataset.st;
@@ -4191,7 +4346,8 @@ function renderOrdersCalendar(state, contentEl, list){
     <button type="button" class="order-btn no-capture" data-nav="0">Hoje</button>
     <div class="orders-cal-legend">
       <span><i class="lg lg-pedido"></i>📤 Dia do pedido</span>
-      <span><i class="lg lg-aguardando"></i>🏁 Prazo · aguardando</span>
+      <span><i class="lg lg-aguardando"></i>🏁 Prazo · solicitado</span>
+      <span><i class="lg lg-limite"></i>🏁 Dia limite</span>
       <span><i class="lg lg-atrasado"></i>🏁 Prazo · atrasado</span>
       <span><i class="lg lg-entregue"></i>🏁 Prazo · entregue</span>
     </div>`;
@@ -4247,7 +4403,8 @@ function renderOrdersHistory(state, contentEl, list){
   filt.innerHTML = `
     <select id="orders-status" class="orders-select" aria-label="Filtrar por situação">
       <option value="">Todas as situações</option>
-      <option value="aguardando"${ordersStatusFilter === 'aguardando' ? ' selected' : ''}>Aguardando (no prazo)</option>
+      <option value="aguardando"${ordersStatusFilter === 'aguardando' ? ' selected' : ''}>Solicitados (no prazo)</option>
+      <option value="limite"${ordersStatusFilter === 'limite' ? ' selected' : ''}>No dia limite de entrega</option>
       <option value="atrasado"${ordersStatusFilter === 'atrasado' ? ' selected' : ''}>Atrasados</option>
       <option value="entregue"${ordersStatusFilter === 'entregue' ? ' selected' : ''}>Entregues</option>
       <option value="entregue-atraso"${ordersStatusFilter === 'entregue-atraso' ? ' selected' : ''}>Entregues com atraso</option>
@@ -4459,6 +4616,429 @@ function showHolidaysModal(){
   document.getElementById('hol-save').onclick = async () => {
     const ok = await saveOrdersChange(() => { appState.holidays = draft; });
     if (ok) closeModal();
+  };
+}
+
+/* =====================================================================
+ * ANEXOS (comprovantes de pagamento, notas fiscais) — em pedidos e compras
+ * Os dados de cada anexo (nome, tipo, data, sala, a quê pertence) ficam em
+ * state.attachments e sincronizam ao vivo como o resto. O ARQUIVO em si fica
+ * separado, em arquivos/<chave>/<id>, e só é baixado quando alguém abre ou
+ * gera o ZIP do mês — assim a página continua leve.
+ *
+ * state.attachments[id] = { kind: 'pedido'|'compra', ref: id do pedido ou chave da compra,
+ *   sala, label, docType: 'comprovante'|'nota'|'outro', date (aaaa-mm-dd: data da nota/pagamento),
+ *   name, type (mime), size, uploadedAt }
+ * ===================================================================== */
+const ATT_MAX_BYTES = 5 * 1024 * 1024;     // PDF até 5 MB
+const ATT_IMG_MAX_SIDE = 2000;             // fotos são reduzidas para no máximo 2000 px
+const ATT_DOC_TYPES = { comprovante: 'Comprovante de pagamento', nota: 'Nota fiscal', outro: 'Outro' };
+const ATT_DOC_SHORT = { comprovante: 'Comprovante', nota: 'Nota fiscal', outro: 'Documento' };
+let pendingBlobDeletes = [];
+
+function getAttachments(state){
+  if (!state.attachments) state.attachments = {};
+  return state.attachments;
+}
+function attachmentsFor(state, kind, ref){
+  const all = getAttachments(state);
+  return Object.keys(all).filter(id => all[id].kind === kind && all[id].ref === ref)
+    .map(id => Object.assign({ id }, all[id]))
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.uploadedAt || '').localeCompare(b.uploadedAt || ''));
+}
+function normalizeAttachments(raw){
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(id => {
+    const a = raw[id];
+    if (!a || (a.kind !== 'pedido' && a.kind !== 'compra') || typeof a.ref !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(a.date || '')) return;
+    out[id] = {
+      kind: a.kind, ref: a.ref, sala: String(a.sala || ''), label: String(a.label || ''),
+      docType: ATT_DOC_TYPES[a.docType] ? a.docType : 'outro', date: a.date,
+      name: String(a.name || 'arquivo'), type: String(a.type || 'application/octet-stream'),
+      size: Number(a.size) || 0, uploadedAt: a.uploadedAt || ''
+    };
+  });
+  return out;
+}
+/** Tira os anexos de algo que foi apagado; os arquivos são removidos depois que a gravação der certo. */
+function dropAttachmentsFor(state, kind, ref){
+  const all = getAttachments(state);
+  Object.keys(all).forEach(id => {
+    if (all[id].kind === kind && all[id].ref === ref){ delete all[id]; pendingBlobDeletes.push(id); }
+  });
+}
+function dropAttachmentsOfSala(state, sala){
+  const all = getAttachments(state);
+  Object.keys(all).forEach(id => { if (all[id].sala === sala){ delete all[id]; pendingBlobDeletes.push(id); } });
+}
+/** Compra renomeada/movida: os anexos acompanham. */
+function moveAttachmentRefs(state, oldKey, newKey){
+  if (oldKey === newKey) return;
+  const all = getAttachments(state);
+  Object.keys(all).forEach(id => {
+    if (all[id].kind === 'compra' && all[id].ref === oldKey){
+      all[id].ref = newKey;
+      const p = parseKey(newKey);
+      all[id].sala = p.sala; all[id].label = p.text;
+    }
+  });
+}
+function renameAttachmentsSala(state, oldName, newName){
+  const all = getAttachments(state);
+  Object.keys(all).forEach(id => {
+    const a = all[id];
+    if (a.sala === oldName) a.sala = newName;
+    if (a.kind === 'compra'){
+      const p = parseKey(a.ref);
+      if (p.sala === oldName) a.ref = taskKey(p.func, newName, p.text);
+    }
+  });
+}
+
+/* ---------- onde o arquivo fica guardado ---------- */
+function blobRef(id){ const db = getFirebaseDb(); return db ? db.ref('arquivos/' + STORAGE_KEY + '/' + id) : null; }
+async function blobPut(id, obj){
+  const r = blobRef(id);
+  if (r) return withTimeout(r.set(obj), 120000, 'Firebase: enviar arquivo');
+  if (window.storage) return window.storage.set('arquivo:' + id, JSON.stringify(obj), true);
+  throw new Error('Sem armazenamento disponível');
+}
+async function blobGet(id){
+  const r = blobRef(id);
+  if (r){ const s = await withTimeout(r.once('value'), 120000, 'Firebase: baixar arquivo'); return s.val(); }
+  if (window.storage){ const x = await window.storage.get('arquivo:' + id, true); return x && x.value ? JSON.parse(x.value) : null; }
+  return null;
+}
+async function blobDel(id){
+  try{
+    const r = blobRef(id);
+    if (r) await r.set(null);
+    else if (window.storage && window.storage.delete) await window.storage.delete('arquivo:' + id, true);
+  }catch(e){ console.warn('Não foi possível remover o arquivo', id, e); }
+}
+function flushBlobDeletes(){
+  const ids = pendingBlobDeletes; pendingBlobDeletes = [];
+  ids.forEach(id => { blobDel(id); });
+}
+
+/* ---------- preparar o arquivo ---------- */
+function readAsDataURL(file){
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(file); });
+}
+function loadImage(src){
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('imagem inválida')); im.src = src; });
+}
+/** Foto: reduz para no máximo 2000 px e salva em JPEG (fica entre ~200 e 600 KB). PDF: vai como está (até 5 MB). */
+async function prepareFile(file){
+  const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+  const isImg = /^image\//.test(file.type) || /\.(jpe?g|png|webp|heic|heif|gif)$/i.test(file.name);
+  if (!isPdf && !isImg) throw new Error(`"${file.name}" não é imagem nem PDF.`);
+  if (isPdf){
+    if (file.size > ATT_MAX_BYTES) throw new Error(`"${file.name}" tem ${(file.size / 1048576).toFixed(1).replace('.', ',')} MB — o limite para PDF é 5 MB.`);
+    const url = await readAsDataURL(file);
+    return { data: url.slice(url.indexOf(',') + 1), type: 'application/pdf', name: file.name.replace(/\.pdf$/i, '') + '.pdf', size: file.size };
+  }
+  const url = await readAsDataURL(file);
+  let img;
+  try{ img = await loadImage(url); }catch(e){ throw new Error(`Não consegui abrir a imagem "${file.name}". Tente enviar como JPG ou PDF.`); }
+  const scale = Math.min(1, ATT_IMG_MAX_SIDE / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+  if (scale === 1 && /jpe?g/i.test(file.type) && file.size < 700 * 1024){
+    return { data: url.slice(url.indexOf(',') + 1), type: 'image/jpeg', name: file.name, size: file.size };
+  }
+  const c = document.createElement('canvas');
+  c.width = Math.round((img.naturalWidth || img.width) * scale);
+  c.height = Math.round((img.naturalHeight || img.height) * scale);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  const out = c.toDataURL('image/jpeg', 0.82);
+  const data = out.slice(out.indexOf(',') + 1);
+  return { data, type: 'image/jpeg', name: file.name.replace(/\.[^.]+$/, '') + '.jpg', size: Math.round(data.length * 0.75) };
+}
+function b64ToBlob(b64, type){
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type });
+}
+function fmtSize(n){ return n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+function newAttId(){ return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+/* ---------- salvar os dados do anexo (no link do administrativo esta função é trocada) ---------- */
+async function saveAttachmentsChange(mutate){
+  const snapshot = JSON.stringify(getAttachments(appState));
+  const pend = pendingBlobDeletes.length;
+  mutate();
+  const ok = await saveState(appState);
+  if (!ok){
+    appState.attachments = JSON.parse(snapshot);
+    pendingBlobDeletes = pendingBlobDeletes.slice(0, pend);
+    alert('Não foi possível salvar agora. Tente novamente em instantes.');
+  } else flushBlobDeletes();
+  render();
+  return ok;
+}
+
+/* ---------- na tela: lista de anexos + botão ---------- */
+function renderAttachmentsRow(state, kind, ref, sala, label){
+  const wrap = document.createElement('div');
+  wrap.className = 'att-row no-capture';
+  const list = attachmentsFor(state, kind, ref);
+  list.forEach(a => {
+    const chip = document.createElement('span');
+    chip.className = 'att-chip t-' + a.docType;
+    const open = document.createElement('button');
+    open.type = 'button'; open.className = 'att-open';
+    open.title = `${ATT_DOC_TYPES[a.docType]} · ${dmOf(a.date)} · ${a.name} (${fmtSize(a.size)})`;
+    open.textContent = (a.type === 'application/pdf' ? '📄 ' : '🖼 ') + ATT_DOC_SHORT[a.docType] + ' ' + dmOf(a.date);
+    open.onclick = () => showAttachmentPreview(a.id);
+    chip.appendChild(open);
+    if (ATT_CAN_DELETE){
+      const rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'att-rm'; rm.title = 'Remover anexo'; rm.textContent = '✕';
+      rm.onclick = () => {
+        if (!confirm(`Remover o anexo "${a.name}" (${ATT_DOC_TYPES[a.docType]} de ${dmOf(a.date)})?`)) return;
+        saveAttachmentsChange(() => { delete getAttachments(appState)[a.id]; pendingBlobDeletes.push(a.id); });
+      };
+      chip.appendChild(rm);
+    }
+    wrap.appendChild(chip);
+  });
+  const add = document.createElement('button');
+  add.type = 'button'; add.className = 'order-btn att-add';
+  add.textContent = list.length ? '📎 +' : '📎 Anexar comprovante/nota';
+  add.title = 'Anexar comprovante de pagamento ou nota fiscal (imagem ou PDF)';
+  add.onclick = () => showAttachModal(kind, ref, sala, label);
+  wrap.appendChild(add);
+  return wrap;
+}
+var ATT_CAN_DELETE = typeof ATT_CAN_DELETE === 'boolean' ? ATT_CAN_DELETE : true;
+
+function showAttachModal(kind, ref, sala, label){
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  openModal(`
+    <h3>Anexar comprovante / nota</h3>
+    <div class="att-target">${kind === 'pedido' ? '📦 Pedido de material' : '🛒 Compra'} · <b>${esc(sala)}</b><br><span>${esc(label)}</span></div>
+    <div class="modal-field">
+      <label>Tipo</label>
+      <div class="mode-toggle" id="att-type">
+        <button type="button" class="mode-btn active" data-t="comprovante">Comprovante de pagamento</button>
+        <button type="button" class="mode-btn" data-t="nota">Nota fiscal</button>
+        <button type="button" class="mode-btn" data-t="outro">Outro</button>
+      </div>
+    </div>
+    <div class="modal-field">
+      <label for="att-date">Data do pagamento / da nota <span class="att-hint">(define o mês no "Baixar notas do mês")</span></label>
+      <input type="date" id="att-date" value="${todayYmd()}" />
+    </div>
+    <div class="modal-field">
+      <label for="att-file">Arquivo — foto ou PDF (pode escolher vários)</label>
+      <input type="file" id="att-file" accept="image/*,application/pdf,.pdf" multiple />
+      <div class="modal-hint">Fotos são reduzidas automaticamente. PDF até 5 MB.</div>
+      <div class="att-picked" id="att-picked"></div>
+    </div>
+    <div class="modal-error" id="att-error"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" id="att-cancel">Cancelar</button>
+      <button class="modal-btn modal-btn-confirm" id="att-save" disabled>Enviar</button>
+    </div>`);
+  const $ = i => document.getElementById(i);
+  let docType = 'comprovante';
+  $('att-type').querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
+    docType = b.dataset.t;
+    $('att-type').querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x === b));
+  });
+  $('att-file').onchange = () => {
+    const files = [...$('att-file').files];
+    $('att-picked').textContent = files.map(f => f.name + ' (' + fmtSize(f.size) + ')').join(' · ');
+    $('att-save').disabled = !files.length;
+  };
+  $('att-cancel').onclick = closeModal;
+  $('att-save').onclick = async () => {
+    const err = $('att-error');
+    const fail = m => { err.textContent = m; err.classList.add('show'); };
+    const date = $('att-date').value;
+    const files = [...$('att-file').files];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return fail('Informe a data do pagamento ou da nota.');
+    if (!files.length) return fail('Escolha o arquivo.');
+    const btn = $('att-save');
+    btn.disabled = true;
+    const metas = {};
+    try{
+      for (let i = 0; i < files.length; i++){
+        btn.textContent = files.length > 1 ? `Enviando ${i + 1} de ${files.length}...` : 'Enviando...';
+        const prep = await prepareFile(files[i]);
+        const id = newAttId();
+        await blobPut(id, { data: prep.data, type: prep.type, name: prep.name });
+        metas[id] = { kind, ref, sala, label, docType, date, name: prep.name, type: prep.type, size: prep.size, uploadedAt: new Date().toISOString() };
+      }
+    }catch(e){
+      console.error(e);
+      // o que já subiu e não chegou a ser registrado é removido
+      Object.keys(metas).forEach(id => blobDel(id));
+      btn.disabled = false; btn.textContent = 'Enviar';
+      return fail(e && e.message && !/Firebase|timeout/i.test(e.message) ? e.message : 'Não foi possível enviar o arquivo. Verifique a internet e tente novamente.');
+    }
+    const ok = await saveAttachmentsChange(() => { Object.assign(getAttachments(appState), metas); });
+    if (ok) closeModal();
+    else { Object.keys(metas).forEach(id => blobDel(id)); btn.disabled = false; btn.textContent = 'Enviar'; }
+  };
+}
+
+async function showAttachmentPreview(id){
+  const a = getAttachments(appState)[id];
+  if (!a) return;
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  openModal(`
+    <h3>${ATT_DOC_TYPES[a.docType]} · ${dmOf(a.date)}</h3>
+    <div class="att-target"><b>${esc(a.sala)}</b> · ${esc(a.label)}<br><span>${esc(a.name)} · ${fmtSize(a.size)}</span></div>
+    <div class="att-preview" id="att-preview">Carregando arquivo...</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" id="att-close">Fechar</button>
+      <a class="modal-btn modal-btn-cancel att-link" id="att-newtab" target="_blank" rel="noopener" style="display:none;">Abrir em nova aba</a>
+      <a class="modal-btn modal-btn-confirm att-link" id="att-download" style="display:none;">Baixar</a>
+    </div>`, true);
+  document.getElementById('att-close').onclick = closeModal;
+  try{
+    const blob = await blobGet(id);
+    const box = document.getElementById('att-preview');
+    if (!box) return;
+    if (!blob || !blob.data){ box.textContent = 'Arquivo não encontrado.'; return; }
+    const url = URL.createObjectURL(b64ToBlob(blob.data, blob.type || a.type));
+    box.innerHTML = '';
+    if ((blob.type || a.type) === 'application/pdf'){
+      const f = document.createElement('iframe'); f.src = url; f.title = a.name; box.appendChild(f);
+    } else {
+      const im = document.createElement('img'); im.src = url; im.alt = a.name; box.appendChild(im);
+    }
+    const dl = document.getElementById('att-download'); dl.href = url; dl.download = a.name; dl.style.display = '';
+    const nt = document.getElementById('att-newtab'); nt.href = url; nt.style.display = '';
+  }catch(e){
+    console.error(e);
+    const box = document.getElementById('att-preview');
+    if (box) box.textContent = 'Não foi possível baixar o arquivo. Verifique a internet e tente novamente.';
+  }
+}
+
+/* ---------- ZIP do mês ---------- */
+function monthLabel(ym){ const [y, m] = ym.split('-').map(Number); return MESES_PT[m - 1].charAt(0).toUpperCase() + MESES_PT[m - 1].slice(1) + ' de ' + y; }
+function safeName(s, max){
+  return String(s).replace(/(\d)\/(\d)/g, '$1-$2').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 80).trim() || 'arquivo';
+}
+let jszipPromise = null;
+function loadJSZip(){
+  if (window.JSZip) return Promise.resolve(window.JSZip);
+  if (!jszipPromise){
+    jszipPromise = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+      s.onload = () => res(window.JSZip);
+      s.onerror = () => { jszipPromise = null; rej(new Error('Não foi possível carregar o gerador de ZIP. Verifique a internet.')); };
+      document.head.appendChild(s);
+    });
+  }
+  return jszipPromise;
+}
+/** Monta o ZIP: uma pasta por sala + resumo.csv (abre no Excel). */
+async function buildMonthZip(state, ym, salaFilter, onProgress){
+  const all = getAttachments(state);
+  const ids = Object.keys(all).filter(id => all[id].date.slice(0, 7) === ym && (!salaFilter || all[id].sala === salaFilter))
+    .sort((a, b) => all[a].sala.localeCompare(all[b].sala, 'pt-BR') || all[a].date.localeCompare(all[b].date));
+  const JSZip = await loadJSZip();
+  const zip = new JSZip();
+  const used = new Set();
+  const rows = [['Data', 'Sala', 'Origem', 'Referência', 'Tipo', 'Arquivo no ZIP', 'Situação']];
+  for (let i = 0; i < ids.length; i++){
+    const a = all[ids[i]];
+    if (onProgress) onProgress(i + 1, ids.length);
+    const ext = a.type === 'application/pdf' ? '.pdf' : '.jpg';
+    let base = safeName(a.sala, 60) + '/' + `${a.date} - ${ATT_DOC_SHORT[a.docType]} - ${safeName(a.label, 50)}`;
+    let path = base + ext, n = 2;
+    while (used.has(path.toLowerCase())) path = `${base} (${n++})${ext}`;
+    used.add(path.toLowerCase());
+    let status = 'OK';
+    try{
+      const blob = await blobGet(ids[i]);
+      if (blob && blob.data) zip.file(path, blob.data, { base64: true });
+      else status = 'arquivo não encontrado';
+    }catch(e){ status = 'falha ao baixar'; }
+    rows.push([a.date.split('-').reverse().join('/'), a.sala, a.kind === 'pedido' ? 'Pedido de material' : 'Compra', a.label, ATT_DOC_TYPES[a.docType], path, status]);
+  }
+  const csv = '﻿' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  zip.file('resumo.csv', csv);
+  return { blob: await zip.generateAsync({ type: 'blob' }), count: ids.length, failed: rows.filter(r => r[6] !== 'OK' && r[6] !== 'Situação').length };
+}
+function showMonthZipModal(presetSala){
+  const all = getAttachments(appState);
+  const months = {};
+  Object.keys(all).forEach(id => { const ym = all[id].date.slice(0, 7); months[ym] = (months[ym] || 0) + 1; });
+  const cur = todayYmd().slice(0, 7);
+  const opts = Array.from(new Set(Object.keys(months).concat([cur]))).sort().reverse();
+  const salas = Array.from(new Set(Object.keys(all).map(id => all[id].sala))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  openModal(`
+    <h3>Baixar notas do mês</h3>
+    <div class="modal-field">
+      <label for="zip-month">Mês (pela data do pagamento/nota informada no anexo)</label>
+      <select id="zip-month" class="orders-select" style="width:100%;">
+        ${opts.map(ym => `<option value="${ym}"${ym === cur ? ' selected' : ''}>${monthLabel(ym)} — ${months[ym] || 0} arquivo${(months[ym] || 0) === 1 ? '' : 's'}</option>`).join('')}
+      </select>
+    </div>
+    <div class="modal-field">
+      <label for="zip-sala">Salas</label>
+      <select id="zip-sala" class="orders-select" style="width:100%;">
+        <option value="">Todas as salas</option>
+        ${salas.map(s => `<option value="${esc(s)}"${s === presetSala ? ' selected' : ''}>${esc(s)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="zip-summary" id="zip-summary"></div>
+    <div class="modal-hint">O ZIP tem uma pasta por sala e um resumo.csv (abre no Excel) com a lista de tudo.</div>
+    <div class="modal-error" id="zip-error"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" id="zip-cancel">Fechar</button>
+      <button class="modal-btn modal-btn-confirm" id="zip-go">Gerar ZIP</button>
+      <a class="modal-btn modal-btn-confirm att-link" id="zip-link" style="display:none;">⬇ Baixar ZIP</a>
+    </div>`);
+  const $ = i => document.getElementById(i);
+  const sel = () => {
+    const ym = $('zip-month').value, sala = $('zip-sala').value;
+    return Object.keys(all).filter(id => all[id].date.slice(0, 7) === ym && (!sala || all[id].sala === sala)).map(id => all[id]);
+  };
+  const upd = () => {
+    const list = sel();
+    const total = list.reduce((n, a) => n + (a.size || 0), 0);
+    const by = {};
+    list.forEach(a => { by[a.docType] = (by[a.docType] || 0) + 1; });
+    $('zip-summary').innerHTML = list.length
+      ? `<b>${list.length} arquivo${list.length > 1 ? 's' : ''}</b> · ${fmtSize(total)}<br>` + Object.keys(by).map(t => `${by[t]} ${ATT_DOC_TYPES[t].toLowerCase()}${by[t] > 1 ? (t === 'nota' ? ' (notas)' : '') : ''}`).join(' · ')
+      : 'Nenhum arquivo neste mês' + ($('zip-sala').value ? ' para esta sala.' : '.');
+    $('zip-go').disabled = !list.length;
+    $('zip-go').style.display = ''; $('zip-link').style.display = 'none';
+  };
+  $('zip-month').onchange = upd; $('zip-sala').onchange = upd;
+  upd();
+  $('zip-cancel').onclick = closeModal;
+  $('zip-go').onclick = async () => {
+    const btn = $('zip-go'), err = $('zip-error');
+    btn.disabled = true;
+    err.classList.remove('show');
+    try{
+      const ym = $('zip-month').value, sala = $('zip-sala').value;
+      const res = await buildMonthZip(appState, ym, sala, (i, n) => { btn.textContent = `Baixando ${i} de ${n}...`; });
+      const name = `notas-${ym}${sala ? '-' + safeName(sala, 40).replace(/\s+/g, '-') : ''}-conceito.zip`;
+      const link = $('zip-link');
+      if (!link) return;
+      link.href = URL.createObjectURL(res.blob); link.download = name;
+      btn.style.display = 'none'; link.style.display = '';
+      link.textContent = `⬇ Baixar ${name}`;
+      try{ link.click(); }catch(e){}
+      if (res.failed){ err.textContent = `${res.failed} arquivo(s) não puderam ser baixados — veja a coluna "Situação" no resumo.csv.`; err.classList.add('show'); }
+    }catch(e){
+      console.error(e);
+      btn.disabled = false; btn.textContent = 'Gerar ZIP';
+      err.textContent = e && e.message ? e.message : 'Não foi possível gerar o ZIP.'; err.classList.add('show');
+    }
   };
 }
 
@@ -5243,7 +5823,7 @@ function showRenameTeamModal(team, sala){
 /** Desfaz uma renomeação que não conseguiu ser salva (volta tudo ao estado anterior). */
 function restoreFromSnapshot(state, snapshot){
   const p = JSON.parse(snapshot);
-  ['customSeed', 'customSalas', 'archived', 'projectDocs', 'projectLinks', 'teamOrder', 'baseTemplate', 'orders', 'holidays'].concat(TASK_KEYED_MAPS)
+  ['customSeed', 'customSalas', 'archived', 'projectDocs', 'projectLinks', 'teamOrder', 'baseTemplate', 'orders', 'holidays', 'attachments'].concat(TASK_KEYED_MAPS)
     .forEach(k => { state[k] = p[k] !== undefined ? p[k] : (k === 'baseTemplate' ? [] : {}); });
   state.seed = mergeSeed(BASE_SEED, state.customSeed, state.hiddenTasks, state.customSalas);
 }
@@ -5943,6 +6523,7 @@ ${dateFieldsHtml('quick-', null)}
   document.getElementById('footer').textContent = 'Carregando checklist salva...';
   appState = await loadState();
   render();
+  startLiveSync();
 })();
 </script>
 </body>
